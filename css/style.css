@@ -32,6 +32,7 @@
    #11  Om mig-siden (om-mig.html)
    #12  Footer – bunden på alle sider
    #13  Kontakt-siden (kontakt.html)
+   #14  Palette – programmer og kodesprog (om-mig.html)
 
    HUSK: CSS læses oppefra og ned. Står den samme regel to
    steder, vinder den nederste. Derfor ligger mobil (#7) sidst.
@@ -1545,3 +1546,60 @@ body {
 @media (max-width: 760px) {
   .kontakt { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* ==========================================================
+   #14  PALETTE – programmer og kodesprog (om-mig.html)
+   ========================================================== */
+.palette {
+  max-width: 1200px;
+  margin: 0 auto 5rem;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+}
+
+/* Gitteret: så mange felter pr. række, der er plads til */
+.palette__liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+  margin: 0 0 3rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Ét værktøj: ikon + navn i en boks med tusch-streg */
+.palette__punkt {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .7rem .9rem;
+  border: var(--streg) solid var(--blaek);
+  background: var(--papir);
+  font-weight: 700;
+  transition: translate .2s, box-shadow .2s;
+}
+
+/* Ikon-feltet: lille firkant med forkortelsen – som logo-stemplet */
+.palette__ikon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;                        /* bliver aldrig klemt */
+  width: 2.6rem;
+  height: 2.6rem;
+  background: var(--blaek);
+  color: var(--papir);
+  font-size: .9rem;
+  font-weight: 900;
+  rotate: -4deg;                         /* lidt skævt, som stemplet i logoet */
+  transition: rotate .3s;
+}
+
+/* Kodesprog: røde ikoner */
+.palette__liste--kode .palette__ikon { background: var(--roed); }
+
+/* Hover: boksen løfter sig med hård rød skygge, ikonet retter sig ud */
+.palette__punkt:hover {
+  translate: -2px -2px;
+  box-shadow: 4px 4px 0 var(--roed);
+}
+.palette__punkt:hover .palette__ikon { rotate: 0deg; }
