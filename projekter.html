@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<!-- ==========================================================
+     PROJEKTER.HTML – Projektsiden
+     ----------------------------------------------------------
+     Samme header og footer som forsiden.
+     Kun "is-active" i menuen er flyttet til "Projekter".
+     ========================================================== -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projekter – Sander Stage-Steffensen</title>
+  <meta name="description" content="Se Sander Stage-Steffensens projekter inden for video, motion, web og spildesign.">
+
+  <!-- Skrifttypen Inter fra Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Min CSS – den samme som forsiden -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ========================================================
+       #3  HEADER – logo | menu | kontakt
+       ======================================================== -->
+  <header class="site-header">
+
+    <!-- #3B Logo -->
+    <a href="index.html" class="logo">
+      <span class="logo__stamp">S</span>
+      <span class="logo__name">Sander<br>Stage-Steffensen</span>
+    </a>
+
+    <!-- #3C Menu – "is-active" står på DENNE side: Projekter -->
+    <nav class="nav" aria-label="Hovedmenu">
+      <ul class="nav__list">
+        <li><a href="index.html" class="nav__link">Forside</a></li>
+        <li><a href="projekter.html" class="nav__link is-active" aria-current="page">Projekter</a></li>
+        <li><a href="om-mig.html" class="nav__link">Om mig</a></li>
+      </ul>
+    </nav>
+
+    <!-- #3D Kontakt-knap med konvolut -->
+    <a href="kontakt.html" class="mail" aria-label="Kontakt mig">
+      <svg class="mail__icon" viewBox="0 0 32 24" aria-hidden="true">
+        <rect x="1" y="5" width="30" height="18" />
+        <path class="mail__flap mail__flap--closed" d="M1 5l15 10L31 5" />
+        <path class="mail__flap mail__flap--open" d="M1 5L16 -4L31 5" />
+      </svg>
+      <span class="mail__text">Kontakt mig</span>
+    </a>
+
+  </header>
+
+  <main>
+
+    <!-- ======================================================
+         #9  PROJEKTHJULET
+         Hvert projekt er ét <li class="hjul__punkt">.
+         Kopiér et helt <li> … </li> for at tilføje et projekt.
+         Navnet linker til projektets egen side.
+         ====================================================== -->
+    <section class="hjul-sektion">
+
+      <h1 class="hjul-sektion__titel">Projekter</h1>
+      <p class="hjul-sektion__hint">Scroll i listen ↕</p>
+
+      <div class="hjul">
+        <ol class="hjul__liste">
+
+          <!-- ---------- Projekt 1 ---------- -->
+          <li class="hjul__punkt">
+            <a href="hammerslag.html" class="hjul__navn">Hammerslag</a>
+            <span class="hjul__tags"><span>3D</span><span>Spil</span></span>
+            <!-- Billedet er også et link (tabindex="-1": man tabber kun til navnet) -->
+            <a href="hammerslag.html" class="hjul__billede-link" tabindex="-1" aria-hidden="true">
+              <figure class="hjul__billede shape shape--cut">
+                <img src="Billeder/01_hammerslag/hammerslag-retssalen.webp"
+                     alt="3D-model af den historiske retssal i Faaborg"
+                     width="1024" height="576" loading="lazy">
+              </figure>
+            </a>
+          </li>
+
+          <!-- ---------- Projekt 2 ---------- -->
+          <li class="hjul__punkt">
+            <a href="moving-art.html" class="hjul__navn">Moving Art</a>
+            <span class="hjul__tags"><span>Motion</span><span>AE</span></span>
+            <!-- Billedet er også et link (tabindex="-1": man tabber kun til navnet) -->
+            <a href="moving-art.html" class="hjul__billede-link" tabindex="-1" aria-hidden="true">
+              <figure class="hjul__billede shape shape--cut">
+                <img src="Billeder/03_moving-art/moving-art-vaerket.webp"
+                     alt="Ukiyo-e-maleri med flod og bjerge"
+                     width="1086" height="1448" loading="lazy">
+              </figure>
+            </a>
+          </li>
+
+          <!-- ---------- Projekt 3 ---------- -->
+          <li class="hjul__punkt">
+            <a href="dyrehotel.html" class="hjul__navn">Dyrehotel</a>
+            <span class="hjul__tags"><span>Web</span><span>Redesign</span></span>
+            <!-- Billedet er også et link (tabindex="-1": man tabber kun til navnet) -->
+            <a href="dyrehotel.html" class="hjul__billede-link" tabindex="-1" aria-hidden="true">
+              <figure class="hjul__billede shape shape--cut">
+                <img src="Billeder/02_redesign-dyrehotel/redesign-foer-efter.webp"
+                     alt="Dyrehotellets hjemmeside før og efter redesign"
+                     width="1600" height="1131" loading="lazy">
+              </figure>
+            </a>
+          </li>
+
+          <!-- ---------- Projekt 4 ---------- -->
+          <li class="hjul__punkt">
+            <a href="stop-motion.html" class="hjul__navn">Stop motion</a>
+            <span class="hjul__tags"><span>Film</span></span>
+            <!-- Billedet er også et link (tabindex="-1": man tabber kun til navnet) -->
+            <a href="stop-motion.html" class="hjul__billede-link" tabindex="-1" aria-hidden="true">
+              <figure class="hjul__billede shape shape--cut">
+                <img src="Billeder/04_stop-motion/stopmotion-kulisse.webp"
+                     alt="Kulissen til stop motion-filmen"
+                     width="1200" height="1600" loading="lazy">
+              </figure>
+            </a>
+          </li>
+
+          <!-- ---------- Projekt 5 ---------- -->
+          <li class="hjul__punkt">
+            <a href="tone-of-voice.html" class="hjul__navn">Tone of Voice</a>
+            <span class="hjul__tags"><span>Branding</span></span>
+            <!-- Billedet er også et link (tabindex="-1": man tabber kun til navnet) -->
+            <a href="tone-of-voice.html" class="hjul__billede-link" tabindex="-1" aria-hidden="true">
+              <figure class="hjul__billede shape shape--cut">
+                <img src="Billeder/05_tone-of-voice/tov-sko-design.webp"
+                     alt="Skodesign fra Tone of Voice-projektet"
+                     width="1600" height="1005" loading="lazy">
+              </figure>
+            </a>
+          </li>
+
+          <!-- ---------- Projekt 6 ---------- -->
+          <li class="hjul__punkt">
+            <a href="procesportfolio.html" class="hjul__navn">Procesportfolio</a>
+            <span class="hjul__tags"><span>Web</span> <br><span>Kode</span></span>
+            <!-- Billedet er også et link (tabindex="-1": man tabber kun til navnet) -->
+            <a href="procesportfolio.html" class="hjul__billede-link" tabindex="-1" aria-hidden="true">
+              <figure class="hjul__billede shape shape--cut">
+                <img src="Billeder/07_procesportfolio/procesportfolio-hero.webp"
+                     alt="Forsiden af min procesportfolio"
+                     width="1440" height="900" loading="lazy">
+              </figure>
+            </a>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================
+       #12  FOOTER – samme på alle sider
+       Navn, kontakt (mail + telefon) og menuen igen i bunden.
+       mailto: åbner mailprogrammet · tel: ringer op på mobil
+       ======================================================== -->
+  <footer class="site-footer">
+    <div class="footer__inner">
+
+      <!-- Navn med det røde stempel -->
+      <div class="footer__brand">
+        <span class="logo__stamp" aria-hidden="true">S</span>
+        <div>
+          <p class="footer__navn">Sander Stage-Steffensen</p>
+          <p class="footer__tekst">Content creator · Odense</p>
+        </div>
+      </div>
+
+      <!-- Kontakt -->
+      <div>
+        <p class="footer__titel">Kontakt</p>
+        <ul class="footer__liste">
+          <li><a href="mailto:Sanderman2003@gmail.com">Sanderman2003@gmail.com</a></li>
+          <li><a href="tel:+4520936009">+45 20 93 60 09</a></li>
+        </ul>
+      </div>
+
+      <!-- Menuen igen -->
+      <nav aria-label="Menu i bunden">
+        <p class="footer__titel">Menu</p>
+        <ul class="footer__liste">
+          <li><a href="index.html">Forside</a></li>
+          <li><a href="projekter.html">Projekter</a></li>
+          <li><a href="om-mig.html">Om mig</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <p class="footer__bund">© 2026 Sander Stage-Steffensen</p>
+  </footer>
+
+</body>
+</html>

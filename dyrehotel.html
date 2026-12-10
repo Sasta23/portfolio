@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<!-- ==========================================================
+     DYREHOTEL.HTML – projektside for Dyrehotel
+     ----------------------------------------------------------
+     Alle projektsider er bygget ens (CSS: #10 i style.css):
+       1. Toppen    – titel, kort intro og fakta-boks
+       2. Hero      – stort billede eller video
+       3. Tekst     – Opgaven · Processen · Resultatet
+       4. Galleri   – procesbilleder
+       5. Næste     – link til næste projekt
+     Tekst med en RET-kommentar foran skal du selv tjekke/skrive.
+     ========================================================== -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dyrehotel – Sander Stage-Steffensen</title>
+  <meta name="description" content="Redesign af hjemmesiden for Dyrehotel Thorndahl med ny style tile, forside og iterationer.">
+
+  <!-- Skrifttypen Inter fra Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Min CSS – den samme som alle andre sider -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ========================================================
+       #3  HEADER – samme som på alle sider
+       "is-active" står på Projekter, fordi vi er inde i et projekt
+       ======================================================== -->
+  <header class="site-header">
+
+    <a href="index.html" class="logo">
+      <span class="logo__stamp">S</span>
+      <span class="logo__name">Sander<br>Stage-Steffensen</span>
+    </a>
+
+    <nav class="nav" aria-label="Hovedmenu">
+      <ul class="nav__list">
+        <li><a href="index.html" class="nav__link">Forside</a></li>
+        <li><a href="projekter.html" class="nav__link is-active">Projekter</a></li>
+        <li><a href="om-mig.html" class="nav__link">Om mig</a></li>
+      </ul>
+    </nav>
+
+    <a href="kontakt.html" class="mail" aria-label="Kontakt mig">
+      <svg class="mail__icon" viewBox="0 0 32 24" aria-hidden="true">
+        <rect x="1" y="5" width="30" height="18" />
+        <path class="mail__flap mail__flap--closed" d="M1 5l15 10L31 5" />
+        <path class="mail__flap mail__flap--open" d="M1 5L16 -4L31 5" />
+      </svg>
+      <span class="mail__text">Kontakt mig</span>
+    </a>
+
+  </header>
+
+
+  <main class="case">
+
+    <a href="projekter.html" class="case__tilbage">← Alle projekter</a>
+
+    <!-- ======================================================
+         1. TOPPEN – titel til venstre, fakta til højre
+         ====================================================== -->
+    <div class="case__top">
+      <div>
+        <p class="case__kicker">03 · Redesign · 2026</p>
+        <h1 class="case__titel">Dyrehotel</h1>
+        <p class="case__lead">Redesign af hjemmesiden for Dyrehotel Thorndahl – fra en gammeldags side til et roligt, tillidsvækkende udtryk.</p>
+      </div>
+
+      <dl class="case__fakta">
+        <dt>Type</dt>
+        <dd>Web-redesign</dd>
+        <dt>Kunde</dt>
+        <dd>Dyrehotel Thorndahl</dd>
+        <dt>Værktøjer</dt>
+        <dd><!-- RET --> Fx Figma</dd>
+        <dt>År</dt>
+        <dd>2026</dd>
+      </dl>
+    </div>
+
+
+    <!-- ======================================================
+         2. HERO – det store billede / den store video
+         ====================================================== -->
+    <figure class="case__hero shape shape--cut">
+      <img src="Billeder/02_redesign-dyrehotel/redesign-foer-efter.webp"
+           alt="Dyrehotellets hjemmeside før og efter redesign"
+           width="1600" height="1131">
+    </figure>
+
+
+    <!-- ======================================================
+         3. TEKST – tre kolonner
+         ====================================================== -->
+    <div class="case__tekst">
+      <section>
+        <h2 class="case__h2">Opgaven</h2>
+        <p>Dyrehotellets gamle hjemmeside var svær at finde rundt i og så ikke tryg ud. Opgaven var at give den et nyt, tidssvarende design.</p>
+      </section>
+
+      <section>
+        <h2 class="case__h2">Processen</h2>
+        <p>Jeg analyserede den originale side, lavede en style tile med farver, skrift og ikoner og byggede forsiden op i flere iterationer. <!-- RET --> Skriv evt. hvad du ændrede undervejs.</p>
+      </section>
+
+      <section>
+        <h2 class="case__h2">Resultatet</h2>
+        <p>En ny forside med budskabet “Et trygt sted, når du ikke er hjemme”, rolige naturfarver og en tydelig knap til booking.</p>
+      </section>
+    </div>
+
+
+    <!-- ======================================================
+         4. PROCESBILLEDER
+         Hver <figure> er ét billede med en kort tekst under.
+         ====================================================== -->
+    <h2 class="case__h2">Procesbilleder</h2>
+
+    <div class="galleri">
+      <figure class="galleri__punkt">
+        <div class="shape shape--octagon">
+          <img src="Billeder/02_redesign-dyrehotel/redesign-original.webp"
+               alt="Den originale hjemmeside"
+               width="940" height="742" loading="lazy">
+        </div>
+        <figcaption>Den originale side.</figcaption>
+      </figure>
+
+      <figure class="galleri__punkt">
+        <div class="shape shape--slant">
+          <img src="Billeder/02_redesign-dyrehotel/redesign-style-tile.webp"
+               alt="Style tile med farver, skrift og knapper"
+               width="873" height="508" loading="lazy">
+        </div>
+        <figcaption>Style tile.</figcaption>
+      </figure>
+
+      <figure class="galleri__punkt">
+        <div class="shape shape--cut-mirror">
+          <img src="Billeder/02_redesign-dyrehotel/redesign-iteration.webp"
+               alt="En tidlig iteration af den nye forside"
+               width="1486" height="1042" loading="lazy">
+        </div>
+        <figcaption>En iteration undervejs.</figcaption>
+      </figure>
+
+      <figure class="galleri__punkt">
+        <div class="shape shape--cut">
+          <img src="Billeder/02_redesign-dyrehotel/redesign-forside.webp"
+               alt="Den færdige nye forside"
+               width="1021" height="660" loading="lazy">
+        </div>
+        <figcaption>Den færdige forside.</figcaption>
+      </figure>
+    </div>
+
+
+    <!-- ======================================================
+         5. NÆSTE PROJEKT
+         ====================================================== -->
+    <a href="stop-motion.html" class="case__naeste">
+      <span>
+        <small>Næste projekt</small>
+        <strong>Stop motion</strong>
+      </span>
+      <span class="case__pil" aria-hidden="true">→</span>
+    </a>
+
+  </main>
+
+
+  <!-- ========================================================
+       #12  FOOTER – samme på alle sider
+       Navn, kontakt (mail + telefon) og menuen igen i bunden.
+       mailto: åbner mailprogrammet · tel: ringer op på mobil
+       ======================================================== -->
+  <footer class="site-footer">
+    <div class="footer__inner">
+
+      <!-- Navn med det røde stempel -->
+      <div class="footer__brand">
+        <span class="logo__stamp" aria-hidden="true">S</span>
+        <div>
+          <p class="footer__navn">Sander Stage-Steffensen</p>
+          <p class="footer__tekst">Content creator · Odense</p>
+        </div>
+      </div>
+
+      <!-- Kontakt -->
+      <div>
+        <p class="footer__titel">Kontakt</p>
+        <ul class="footer__liste">
+          <li><a href="mailto:Sanderman2003@gmail.com">Sanderman2003@gmail.com</a></li>
+          <li><a href="tel:+4520936009">+45 20 93 60 09</a></li>
+        </ul>
+      </div>
+
+      <!-- Menuen igen -->
+      <nav aria-label="Menu i bunden">
+        <p class="footer__titel">Menu</p>
+        <ul class="footer__liste">
+          <li><a href="index.html">Forside</a></li>
+          <li><a href="projekter.html">Projekter</a></li>
+          <li><a href="om-mig.html">Om mig</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <p class="footer__bund">© 2026 Sander Stage-Steffensen</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<!-- ==========================================================
+     HCA-MARATHON.HTML – kundevideo under Meo Studio
+     ----------------------------------------------------------
+     Samme opbygning som projektsiderne (CSS: #10 i style.css),
+     men hører til Meo Studio → "Om mig" er aktiv i menuen.
+     Videoen er filmet på højkant, derfor klassen
+     "case__hero--hoej" og "galleri--hoej" (CSS: #10I).
+       1. Toppen    – titel, intro og fakta
+       2. Video     – kundevideoen
+       3. Tekst     – Opgaven · Processen · Resultatet
+       4. Billeder  – stillbilleder fra videoen
+       5. Næste     – næste kundevideo
+     Tekst med en RET-kommentar foran skal du selv tjekke/skrive.
+     ========================================================== -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HCA Marathon – Sander Stage-Steffensen</title>
+  <meta name="description" content="Eventvideo fra HCA Marathon i Odense, filmet og klippet af Meo Studio.">
+
+  <!-- Skrifttypen Inter fra Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Min CSS – den samme som alle andre sider -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ========================================================
+       #3  HEADER – samme som på alle sider
+       ======================================================== -->
+  <header class="site-header">
+
+    <a href="index.html" class="logo">
+      <span class="logo__stamp">S</span>
+      <span class="logo__name">Sander<br>Stage-Steffensen</span>
+    </a>
+
+    <nav class="nav" aria-label="Hovedmenu">
+      <ul class="nav__list">
+        <li><a href="index.html" class="nav__link">Forside</a></li>
+        <li><a href="projekter.html" class="nav__link">Projekter</a></li>
+        <li><a href="om-mig.html" class="nav__link is-active">Om mig</a></li>
+      </ul>
+    </nav>
+
+    <a href="kontakt.html" class="mail" aria-label="Kontakt mig">
+      <svg class="mail__icon" viewBox="0 0 32 24" aria-hidden="true">
+        <rect x="1" y="5" width="30" height="18" />
+        <path class="mail__flap mail__flap--closed" d="M1 5l15 10L31 5" />
+        <path class="mail__flap mail__flap--open" d="M1 5L16 -4L31 5" />
+      </svg>
+      <span class="mail__text">Kontakt mig</span>
+    </a>
+
+  </header>
+
+
+  <main class="case">
+
+    <a href="meo-studio.html" class="case__tilbage">← Meo Studio</a>
+
+    <!-- ======================================================
+         1. TOPPEN
+         ====================================================== -->
+    <div class="case__top">
+      <div>
+        <p class="case__kicker">Eventvideo · Meo Studio</p>
+        <h1 class="case__titel">HCA Marathon</h1>
+        <p class="case__lead">En kort eventvideo fra HCA Marathon i Odense – løberne, publikum og stemningen på ruten.</p>
+      </div>
+
+      <dl class="case__fakta">
+        <dt>Event</dt>
+        <dd>HCA Marathon</dd>
+        <dt>Type</dt>
+        <dd>Eventvideo</dd>
+        <dt>Sted</dt>
+        <dd>Odense</dd>
+        <dt>Rolle</dt>
+        <dd>Optagelse og klip</dd>
+      </dl>
+    </div>
+
+
+    <!-- ======================================================
+         2. VIDEO – på højkant
+         ====================================================== -->
+    <figure class="case__hero case__hero--hoej shape shape--cut">
+      <video src="Billeder/06_meo-studio/meo-hca-film.mp4"
+             poster="Billeder/06_meo-studio/meo-hca-poster.webp"
+             width="540" height="960"
+             autoplay muted loop playsinline></video>
+    </figure>
+
+
+    <!-- ======================================================
+         3. TEKST – tre kolonner
+         ====================================================== -->
+    <div class="case__tekst">
+      <section>
+        <h2 class="case__h2">Opgaven</h2>
+        <p>At fange stemningen fra løbet i en kort video til sociale medier.</p>
+      </section>
+
+      <section>
+        <h2 class="case__h2">Processen</h2>
+        <p>Jeg fulgte løbet langs ruten og filmede løbere, publikum og detaljer som skilte og vandkopper. Bevægelsen i klippene giver tempo.</p>
+      </section>
+
+      <section>
+        <h2 class="case__h2">Resultatet</h2>
+        <p><!-- RET --> Videoen blev postet på HCA's Marathons facebook og instagram, og er blev set mere end 20.000 gange. Administratoren har rapporteret om den høje engagement og positive feedback.</p>
+      </section>
+    </div>
+
+
+    <!-- ======================================================
+         4. BILLEDER FRA VIDEOEN
+         ====================================================== -->
+    <h2 class="case__h2">Fra videoen</h2>
+
+    <div class="galleri galleri--hoej">
+      <figure class="galleri__punkt">
+        <div class="shape shape--octagon">
+          <img src="Billeder/06_meo-studio/meo-hca-1.webp"
+               alt="En løber varmer op på græsset før start"
+               width="540" height="960" loading="lazy">
+        </div>
+        <figcaption>Opvarmning før start.</figcaption>
+      </figure>
+
+      <figure class="galleri__punkt">
+        <div class="shape shape--slant">
+          <img src="Billeder/06_meo-studio/meo-hca-2.webp"
+               alt="Løbere passerer i fart på ruten"
+               width="540" height="960" loading="lazy">
+        </div>
+        <figcaption>Løberne på ruten.</figcaption>
+      </figure>
+
+      <figure class="galleri__punkt">
+        <div class="shape shape--cut">
+          <img src="Billeder/06_meo-studio/meo-hca-3.webp"
+               alt="Vandkopper med HCA Marathon-logo"
+               width="540" height="960" loading="lazy">
+        </div>
+        <figcaption>Detaljer fra ruten.</figcaption>
+      </figure>
+    </div>
+
+
+    <!-- ======================================================
+         5. NÆSTE KUNDEVIDEO
+         ====================================================== -->
+    <a href="gourmet-vaerkstedet.html" class="case__naeste">
+      <span>
+        <small>Næste video</small>
+        <strong>Gourmet Værkstedet</strong>
+      </span>
+      <span class="case__pil" aria-hidden="true">→</span>
+    </a>
+
+  </main>
+
+
+  <!-- ========================================================
+       #12  FOOTER – samme på alle sider
+       Navn, kontakt (mail + telefon) og menuen igen i bunden.
+       mailto: åbner mailprogrammet · tel: ringer op på mobil
+       ======================================================== -->
+  <footer class="site-footer">
+    <div class="footer__inner">
+
+      <!-- Navn med det røde stempel -->
+      <div class="footer__brand">
+        <span class="logo__stamp" aria-hidden="true">S</span>
+        <div>
+          <p class="footer__navn">Sander Stage-Steffensen</p>
+          <p class="footer__tekst">Content creator · Odense</p>
+        </div>
+      </div>
+
+      <!-- Kontakt -->
+      <div>
+        <p class="footer__titel">Kontakt</p>
+        <ul class="footer__liste">
+          <li><a href="mailto:Sanderman2003@gmail.com">Sanderman2003@gmail.com</a></li>
+          <li><a href="tel:+4520936009">+45 20 93 60 09</a></li>
+        </ul>
+      </div>
+
+      <!-- Menuen igen -->
+      <nav aria-label="Menu i bunden">
+        <p class="footer__titel">Menu</p>
+        <ul class="footer__liste">
+          <li><a href="index.html">Forside</a></li>
+          <li><a href="projekter.html">Projekter</a></li>
+          <li><a href="om-mig.html">Om mig</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <p class="footer__bund">© 2026 Sander Stage-Steffensen</p>
+  </footer>
+
+</body>
+</html>

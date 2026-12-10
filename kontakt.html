@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<!-- ==========================================================
+     KONTAKT.HTML – Kontaktsiden
+     ----------------------------------------------------------
+     Samme header og footer som de andre sider.
+     Ingen af de tre menupunkter er aktive – i stedet er
+     kontakt-knappen (konvolutten) markeret som aktiv.
+     ========================================================== -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt – Sander Stage-Steffensen</title>
+  <meta name="description" content="Kontakt Sander Stage-Steffensen – content creator og multimediedesigner fra Odense.">
+
+  <!-- Skrifttypen Inter fra Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Min CSS – den samme som alle andre sider -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ========================================================
+       #3  HEADER – samme som på alle sider
+       ======================================================== -->
+  <header class="site-header">
+
+    <a href="index.html" class="logo">
+      <span class="logo__stamp">S</span>
+      <span class="logo__name">Sander<br>Stage-Steffensen</span>
+    </a>
+
+    <nav class="nav" aria-label="Hovedmenu">
+      <ul class="nav__list">
+        <li><a href="index.html" class="nav__link">Forside</a></li>
+        <li><a href="projekter.html" class="nav__link">Projekter</a></li>
+        <li><a href="om-mig.html" class="nav__link">Om mig</a></li>
+      </ul>
+    </nav>
+
+    <!-- Kontakt-knappen er "aktiv" på denne side -->
+    <a href="kontakt.html" class="mail is-active" aria-label="Kontakt mig" aria-current="page">
+      <svg class="mail__icon" viewBox="0 0 32 24" aria-hidden="true">
+        <rect x="1" y="5" width="30" height="18" />
+        <path class="mail__flap mail__flap--closed" d="M1 5l15 10L31 5" />
+        <path class="mail__flap mail__flap--open" d="M1 5L16 -4L31 5" />
+      </svg>
+      <span class="mail__text">Kontakt mig</span>
+    </a>
+
+  </header>
+
+
+  <main>
+
+    <!-- ======================================================
+         #13  KONTAKT – tekst og knapper til venstre,
+              kontaktkort til højre
+         ====================================================== -->
+    <section class="kontakt">
+
+      <div class="kontakt__tekst">
+        <p class="hero__kicker">Kontakt</p>
+        <h1 class="kontakt__titel">Skal vi lave <span>noget</span> sammen?</h1>
+        <p class="kontakt__lead">Har du brug for video, content eller en hjemmeside, der får folk til at stoppe op? Skriv eller ring – så finder vi ud af det sammen.</p>
+
+        <!-- Det stærke CTA: mail er den vigtigste knap (rød) -->
+        <div class="hero__buttons">
+          <a href="mailto:Sanderman2003@gmail.com" class="btn btn--primary">Skriv til mig</a>
+          <a href="tel:+4520936009" class="btn btn--ghost">Ring: 20 93 60 09</a>
+        </div>
+
+        <!-- Hvad man kan kontakte mig om -->
+        <ul class="erfaring__kunder kontakt__emner">
+          <li>Content til sociale medier</li>
+          <li>Reklamefilm</li>
+          <li>Eventvideo</li>
+          <li>Hjemmesider</li>
+        </ul>
+      </div>
+
+      <!-- Kontaktkortet: samme stil som fakta-boksene -->
+      <dl class="case__fakta kontakt__kort">
+        <dt>Mail</dt>
+        <dd><a href="mailto:Sanderman2003@gmail.com">Sanderman2003@gmail.com</a></dd>
+        <dt>Telefon</dt>
+        <dd><a href="tel:+4520936009">+45 20 93 60 09</a></dd>
+        <dt>By</dt>
+        <dd>Odense</dd>
+        <dt>Firma</dt>
+        <dd><a href="meo-studio.html">Meo Studio</a></dd>
+      </dl>
+
+    </section>
+
+  </main>
+
+
+  <!-- ========================================================
+       #12  FOOTER – samme på alle sider
+       Navn, kontakt (mail + telefon) og menuen igen i bunden.
+       mailto: åbner mailprogrammet · tel: ringer op på mobil
+       ======================================================== -->
+  <footer class="site-footer">
+    <div class="footer__inner">
+
+      <!-- Navn med det røde stempel -->
+      <div class="footer__brand">
+        <span class="logo__stamp" aria-hidden="true">S</span>
+        <div>
+          <p class="footer__navn">Sander Stage-Steffensen</p>
+          <p class="footer__tekst">Content creator · Odense</p>
+        </div>
+      </div>
+
+      <!-- Kontakt -->
+      <div>
+        <p class="footer__titel">Kontakt</p>
+        <ul class="footer__liste">
+          <li><a href="mailto:Sanderman2003@gmail.com">Sanderman2003@gmail.com</a></li>
+          <li><a href="tel:+4520936009">+45 20 93 60 09</a></li>
+        </ul>
+      </div>
+
+      <!-- Menuen igen -->
+      <nav aria-label="Menu i bunden">
+        <p class="footer__titel">Menu</p>
+        <ul class="footer__liste">
+          <li><a href="index.html">Forside</a></li>
+          <li><a href="projekter.html">Projekter</a></li>
+          <li><a href="om-mig.html">Om mig</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <p class="footer__bund">© 2026 Sander Stage-Steffensen</p>
+  </footer>
+
+</body>
+</html>

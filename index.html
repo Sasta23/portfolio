@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<!-- ==========================================================
+     INDEX.HTML – Forsiden
+     ----------------------------------------------------------
+     Numrene (#3, #5 osv.) passer med afsnittene i style.css,
+     så du kan finde CSS'en til hver del med Ctrl+F.
+
+     #3   Header (logo, menu, kontakt)
+     #5   Hero (billede, STAND OUT, knapper, erfaring)
+     #6   Udvalgte projekter
+          Footer
+     ========================================================== -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sander Stage-Steffensen – Content creator</title>
+  <meta name="description" content="Sander Stage-Steffensen er content creator og multimediedesigner fra Odense. Se mine projekter og kontakt mig.">
+
+  <!-- Skrifttypen Inter fra Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Min CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ========================================================
+       #3  HEADER – logo | menu | kontakt
+       ======================================================== -->
+  <header class="site-header">
+
+    <!-- #3B Logo -->
+    <a href="index.html" class="logo">
+      <span class="logo__stamp">S</span>
+      <span class="logo__name">Sander<br>Stage-Steffensen</span>
+    </a>
+
+    <!-- #3C Menu – "is-active" står på den side, man er på -->
+    <nav class="nav" aria-label="Hovedmenu">
+      <ul class="nav__list">
+        <li><a href="index.html" class="nav__link is-active" aria-current="page">Forside</a></li>
+        <li><a href="projekter.html" class="nav__link">Projekter</a></li>
+        <li><a href="om-mig.html" class="nav__link">Om mig</a></li>
+      </ul>
+    </nav>
+
+    <!-- #3D Kontakt-knap med konvolut -->
+    <a href="kontakt.html" class="mail" aria-label="Kontakt mig">
+      <svg class="mail__icon" viewBox="0 0 32 24" aria-hidden="true">
+        <rect x="1" y="5" width="30" height="18" />
+        <path class="mail__flap mail__flap--closed" d="M1 5l15 10L31 5" />
+        <path class="mail__flap mail__flap--open" d="M1 5L16 -4L31 5" />
+      </svg>
+      <span class="mail__text">Kontakt mig</span>
+    </a>
+
+  </header>
+
+
+  <main>
+
+    <!-- ======================================================
+         #5  HERO – billede til venstre, tekstboks til højre
+         ====================================================== -->
+    <section class="hero">
+
+      <!-- #5B Billedet -->
+      <figure class="hero__media shape shape--cut">
+        <img src="Billeder/08_portraet/portraet-sort-jakke.webp"
+             alt="Sander Stage-Steffensen i sort jakke"
+             width="1100" height="1375">
+      </figure>
+
+      <!-- #5C Tekstboksen -->
+      <div class="hero__cta">
+        <p class="hero__kicker">Content creator · Odense</p>
+        <h1 class="hero__title">Stand <span>out</span></h1>
+
+        <p class="hero__lead">Content er virksomheders førstehåndsindtryk — og det skal føles rigtigt.</p>
+        <p class="hero__text">Jeg løfter brands og skaber genkendelighed. Min tilgang er rolig, struktureret og æstetisk — og jeg tror på, at visuelt indhold skal skabe værdi, fortælle en historie og styrke relationen mellem virksomhed og kunde.</p>
+
+        <!-- #5D Knapper -->
+        <div class="hero__buttons">
+          <a href="projekter.html" class="btn btn--primary">Se mine projekter</a>
+          <a href="kontakt.html" class="btn btn--ghost">Kontakt mig</a>
+        </div>
+
+        <!-- #5E Erfaring -->
+        <div class="erfaring">
+          <h2 class="erfaring__title">Erfaring</h2>
+
+          <!-- To punkter ved siden af hinanden -->
+          <ul class="erfaring__list">
+            <li>
+              <b>Meo Studio</b>
+              Egen virksomhed med faste klienter
+            </li>
+            <li>
+              <b>LZ Køreskole</b>
+              Arbejder for Danmarks største køreskole
+            </li>
+          </ul>
+
+          <!-- Dropdown: <details> åbner og lukker af sig selv – ingen JavaScript -->
+          <details class="erfaring__drop">
+            <summary>
+              Har arbejdet med
+              <span class="erfaring__plus" aria-hidden="true"></span>
+            </summary>
+            <ul class="erfaring__kunder">
+              <li>LZ Køreskole</li>
+              <li>Gourmet Værkstedet</li>
+              <li>Hafla Burger</li>
+              <li>Odense Marathon</li>
+            </ul>
+          </details>
+
+          <!-- YouTube-tallet -->
+          <p class="erfaring__stat">
+            <b>600.000+</b>
+            visninger på mine YouTube-videoer
+          </p>
+        </div>
+      </div>
+
+      <!-- #5F Pilen ned – hopper til #udvalgte -->
+      <a href="#udvalgte" class="hero__down" aria-label="Scroll ned til udvalgte projekter">↓</a>
+
+    </section>
+
+
+    <!-- ======================================================
+         #6  UDVALGTE PROJEKTER
+         Kopiér en hel <article> … </article> for hvert nyt projekt
+         og sæt den ind i "udvalgte__grid".
+         ====================================================== -->
+    <section id="udvalgte" class="udvalgte">
+
+      <div class="udvalgte__top">
+        <h2 class="udvalgte__title">Udvalgte projekter</h2>
+        <a href="projekter.html" class="udvalgte__all">Se alle projekter →</a>
+      </div>
+
+      <div class="udvalgte__grid">
+
+        <!-- ---------- Projekt 01 – med video ---------- -->
+        <article class="project">
+          <a href="hammerslag.html" class="project__link">
+            <figure class="project__media shape shape--cut-mirror">
+              <video src="Billeder/01_hammerslag/hammerslag-film.mp4"
+                     poster="Billeder/01_hammerslag/hammerslag-film-poster.webp"
+                     width="540" height="960"
+                     autoplay muted loop playsinline></video>
+            </figure>
+            <div class="project__body">
+              <p class="project__nr">01</p>
+              <h3 class="project__title">Hammerslag</h3>
+              <p class="project__text">Interaktivt 3D-spil til Øhavsmuseet Faaborg, hvor besøgende selv dømmer en sag i den gamle retssal.</p>
+              <ul class="project__tags">
+                <li>Erhvervscase</li>
+                <li>Spildesign</li>
+                <li>Formidling</li>
+              </ul>
+            </div>
+          </a>
+        </article>
+
+        <!-- ---------- Projekt 02 ---------- -->
+        <article class="project">
+            <a href="tone-of-voice.html" class="project__link">
+                <figure class="project__media shape shape--octagon">
+                <img src="Billeder/05_tone-of-voice/tov-sko-design.webp"
+                    alt="Skodesign udviklet i Tone of Voice-workshoppen"
+                    width="1600" height="1005" loading="lazy">
+                </figure>
+                <div class="project__body">
+                <p class="project__nr">02</p>
+                <h3 class="project__title">Tone of Voice</h3>
+                <p class="project__text">En kreativ tilgang til at finde et brands stemme og formidle et unikt produkt.</p>
+                <ul class="project__tags">
+                    <li>Branding</li>
+                    <li>Workshop</li>
+                    <li>Skitser</li>
+                </ul>
+                </div>
+            </a>
+        </article>
+
+        <!-- ---------- Projekt 03 – med video i stedet for billede ---------- -->
+        <article class="project">
+          <a href="moving-art.html" class="project__link">
+            <figure class="project__media shape shape--slant">
+              <video src="Billeder/03_moving-art/moving-art-film.mp4"
+                     poster="Billeder/03_moving-art/moving-art-poster.webp"
+                     width="720" height="960"
+                     autoplay muted loop playsinline></video>
+            </figure>
+            <div class="project__body">
+              <p class="project__nr">03</p>
+              <h3 class="project__title">Moving Art</h3>
+              <p class="project__text">Et stillestående Ukiyo-e-maleri gjort levende med animation i After Effects.</p>
+              <ul class="project__tags">
+                <li>After Effects</li>
+                <li>Animation</li>
+                <li>Motion</li>
+              </ul>
+            </div>
+          </a>
+        </article>
+
+        <!-- ---------- Projekt 04 – sæt ind her ---------- -->
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ========================================================
+       #12  FOOTER – samme på alle sider
+       Navn, kontakt (mail + telefon) og menuen igen i bunden.
+       mailto: åbner mailprogrammet · tel: ringer op på mobil
+       ======================================================== -->
+  <footer class="site-footer">
+    <div class="footer__inner">
+
+      <!-- Navn med det røde stempel -->
+      <div class="footer__brand">
+        <span class="logo__stamp" aria-hidden="true">S</span>
+        <div>
+          <p class="footer__navn">Sander Stage-Steffensen</p>
+          <p class="footer__tekst">Content creator · Odense</p>
+        </div>
+      </div>
+
+      <!-- Kontakt -->
+      <div>
+        <p class="footer__titel">Kontakt</p>
+        <ul class="footer__liste">
+          <li><a href="mailto:Sanderman2003@gmail.com">Sanderman2003@gmail.com</a></li>
+          <li><a href="tel:+4520936009">+45 20 93 60 09</a></li>
+        </ul>
+      </div>
+
+      <!-- Menuen igen -->
+      <nav aria-label="Menu i bunden">
+        <p class="footer__titel">Menu</p>
+        <ul class="footer__liste">
+          <li><a href="index.html">Forside</a></li>
+          <li><a href="projekter.html">Projekter</a></li>
+          <li><a href="om-mig.html">Om mig</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <p class="footer__bund">© 2026 Sander Stage-Steffensen</p>
+  </footer>
+
+</body>
+</html>
