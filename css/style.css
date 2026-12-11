@@ -707,12 +707,15 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 3rem 2.5rem;
+  align-items: stretch;
 }
 
 
 /* ---------- #6B  Ét projektkort ---------- */
 .project__link {
-  display: block;                        /* hele kortet er klikbart */
+  display: flex;                         /* hele kortet er klikbart … */
+  flex-direction: column;                /* … og står som en kolonne: billede, så tekst */
+  height: 100%;                          /* alle kort i en række bliver lige høje */
   color: inherit;
   text-decoration: none;
 }
@@ -727,7 +730,12 @@ body {
 .project__media video { aspect-ratio: 16 / 9; }   /* alle kort samme format */
 
 /* Teksten under billedet */
-.project__body { padding-top: 1.4rem; }
+.project__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;                               /* teksten fylder resten af kortet */
+  padding-top: 1.4rem;
+}
 
 .project__nr {                           /* 01, 02, 03 … */
   margin: 0 0 .3rem;
@@ -751,15 +759,20 @@ body {
 
 /* Tags i skrå felter, ligesom menuen */
 .project__tags {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
   gap: .5rem;
-  margin: 0;
-  padding: 0;
+  align-items: stretch;
+  margin: auto 0 0;
+  padding: 1rem 0 0;
   list-style: none;
 }
+
+
+
 .project__tags li {
   position: relative;
+  text-align: center;                    /* teksten i midten af hvert felt */
   padding: .2rem .8rem;
   font-size: .75rem;
   font-weight: 600;
@@ -940,7 +953,20 @@ body {
 .hjul__billede {
   --cut: 2.5rem;                                    /* skrå hjørner */
   --shadow: var(--roed);                            /* rød skygge */
-  filter: drop-shadow(10px 10px 0 var(--shadow));   /* én ren skygge – som på forsiden */
+  position: relative;                               /* så ::before kan ligge bag billedet */
+  padding: 3px;                                     /* plads til den sorte kant */
+  filter: drop-shadow(10px 10px 0 var(--shadow));   /* rød skygge – som på forsiden */
+}
+
+/* Tynd sort kant rundt om billedet – så man kan se formen,
+   også når billedet selv er lyst (fx Procesportfolio) */
+.hjul__billede::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--blaek);
+  clip-path: var(--shape);               /* samme skrå hjørner som billedet */
 }
 
 /* HOVER: når musen er over et projekt, "vågner" billedet:
@@ -988,6 +1014,7 @@ body {
       overflow-y: auto;                  /* listen scroller */
       scroll-snap-type: y mandatory;     /* stopper altid på et navn */
       scrollbar-width: none;             /* skjuler scrollbaren */
+      padding-right: min(42vw, 500px);   /* plads til billedet i højre side – så navne og billede aldrig overlapper */
       /* toner navnene ud i toppen og bunden */
       mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
     }
@@ -1004,6 +1031,7 @@ body {
 
     /* Navnet drejer ind og ud – styret af scroll, ikke af tid */
     .hjul__navn {
+      font-size: clamp(2rem, 4vw, 3.2rem);   /* lidt mindre, så lange navne kan være ved siden af billedet */
       transform-origin: left center;
       animation: hjul-navn linear both;
       animation-timeline: --punkt;
@@ -1287,6 +1315,16 @@ body {
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 }
 .galleri--hoej img { aspect-ratio: 9 / 16; }
+
+/* TikTok-videoer (iframe) på højkant – samme format som videoerne */
+.case__hero--hoej iframe,
+.galleri--hoej iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border: 0;                             /* fjerner browserens standard-ramme */
+}
 
 /* Galleri-felter, der er links (Meo Studio → kundevideoer) */
 .galleri__link {

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<!-- ==========================================================
+     CONTENT-CREATOR.HTML – projektside om min TikTok
+     ----------------------------------------------------------
+     Samme opbygning som de andre projektsider (CSS: #10).
+     Videoerne vises direkte fra TikTok med <iframe>,
+     så tallene altid er de rigtige.
+     ========================================================== -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content creator – Sander Stage-Steffensen</title>
+  <meta name="description" content="DetBareSander – Sander Stage-Steffensens egen TikTok-kanal med over 45.000 visninger. Her tester han formater, hooks og trends.">
+
+  <!-- Skrifttypen Inter fra Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Min CSS – den samme som alle andre sider -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ========================================================
+       #3  HEADER – samme som på alle sider
+       "is-active" står på Projekter, fordi vi er inde i et projekt
+       ======================================================== -->
+  <header class="site-header">
+
+    <a href="index.html" class="logo">
+      <span class="logo__stamp">S</span>
+      <span class="logo__name">Sander<br>Stage-Steffensen</span>
+    </a>
+
+    <nav class="nav" aria-label="Hovedmenu">
+      <ul class="nav__list">
+        <li><a href="index.html" class="nav__link">Forside</a></li>
+        <li><a href="projekter.html" class="nav__link is-active">Projekter</a></li>
+        <li><a href="om-mig.html" class="nav__link">Om mig</a></li>
+      </ul>
+    </nav>
+
+    <a href="kontakt.html" class="mail" aria-label="Kontakt mig">
+      <svg class="mail__icon" viewBox="0 0 32 24" aria-hidden="true">
+        <rect x="1" y="5" width="30" height="18" />
+        <path class="mail__flap mail__flap--closed" d="M1 5l15 10L31 5" />
+        <path class="mail__flap mail__flap--open" d="M1 5L16 -4L31 5" />
+      </svg>
+      <span class="mail__text">Kontakt mig</span>
+    </a>
+
+  </header>
+
+
+  <main class="case">
+
+    <a href="projekter.html" class="case__tilbage">← Alle projekter</a>
+
+    <!-- ======================================================
+         1. TOPPEN – titel, intro og fakta
+         ====================================================== -->
+    <div class="case__top">
+      <div>
+        <p class="case__kicker">07 · Egen kanal · 2026</p>
+        <h1 class="case__titel">Content creator</h1>
+        <p class="case__lead">DetBareSander er min egen TikTok-kanal. Jeg startede for nylig – og har allerede rundet over 45.000 visninger.</p>
+      </div>
+
+      <dl class="case__fakta">
+        <dt>Kanal</dt>
+        <dd><a href="https://www.tiktok.com/@detbaresander">@detbaresander</a></dd>
+        <dt>Platform</dt>
+        <dd>TikTok</dd>
+        <dt>Startet</dt>
+        <dd>April 2026</dd>
+        <dt>Likes</dt>
+        <dd>1.600+</dd>
+      </dl>
+    </div>
+
+
+    <!-- ======================================================
+         2. MIN MEST SETE VIDEO – vist direkte fra TikTok
+         <iframe> = et "vindue" ind til en anden hjemmeside
+         ====================================================== -->
+    <figure class="case__hero case__hero--hoej shape shape--cut">
+      <iframe src="https://www.tiktok.com/player/v1/7636833644585274646?loop=1&amp;music_info=0&amp;description=0&amp;rel=0"
+              title="TikTok: POV – Danmarks VM-hold"
+              width="540" height="960"
+              allow="fullscreen"></iframe>
+    </figure>
+
+    <!-- Det store tal – genbruger stilen fra Erfaring på forsiden -->
+    <p class="erfaring__stat">
+      <b>45.000+</b>
+      visninger på min TikTok – på få måneder
+    </p>
+
+
+    <!-- ======================================================
+         3. TEKST – fire kolonner
+         ====================================================== -->
+    <div class="case__tekst">
+      <section>
+        <h2 class="case__h2">Idéen</h2>
+        <p>Jeg startede min egen kanal for at teste formater, hooks og trends på mig selv – før jeg bruger dem til mine kunder.</p>
+      </section>
+
+      <section>
+        <h2 class="case__h2">Indholdet</h2>
+        <p>Korte, hurtige videoer med et dansk twist, fx “Danmarks bedste rugbrødsmad” og en POV om Danmarks VM-hold. Jeg arbejder med de første sekunder, klip, tekst og lyd.</p>
+      </section>
+
+      <section>
+        <h2 class="case__h2">Resultatet</h2>
+        <p>Over 45.000 visninger og mere end 1.600 likes på kort tid. Min mest sete video, POV’en om VM-holdet, har over 1.000 likes alene.</p>
+      </section>
+
+      <section>
+        <h2 class="case__h2">Hvorfor det er vigtigt</h2>
+        <p>Sociale medier ændrer sig hele tiden. Når jeg selv laver content, lærer jeg, hvad der får folk til at stoppe op, og hvordan algoritmen virker. Den viden bruger jeg direkte i arbejdet for mine kunder.</p>
+      </section>
+    </div>
+
+
+    <!-- ======================================================
+         4. FLERE VIDEOER
+         ====================================================== -->
+    <h2 class="case__h2">Flere videoer</h2>
+
+    <div class="galleri galleri--hoej">
+      <figure class="galleri__punkt">
+        <div class="shape shape--octagon">
+          <iframe src="https://www.tiktok.com/player/v1/7629769091636546838?loop=1&amp;music_info=0&amp;description=0&amp;rel=0"
+                  title="TikTok: Danmarks bedste rugbrødsmad"
+                  width="540" height="960"
+                  allow="fullscreen"></iframe>
+        </div>
+        <figcaption>Danmarks bedste rugbrødsmad.</figcaption>
+      </figure>
+    </div>
+
+
+    <!-- ======================================================
+         5. NÆSTE PROJEKT
+         ====================================================== -->
+    <a href="hammerslag.html" class="case__naeste">
+      <span>
+        <small>Næste projekt</small>
+        <strong>Hammerslag</strong>
+      </span>
+      <span class="case__pil" aria-hidden="true">→</span>
+    </a>
+
+  </main>
+
+
+  <!-- ========================================================
+       #12  FOOTER – samme på alle sider
+       Navn, kontakt (mail + telefon) og menuen igen i bunden.
+       mailto: åbner mailprogrammet · tel: ringer op på mobil
+       ======================================================== -->
+  <footer class="site-footer">
+    <div class="footer__inner">
+
+      <!-- Navn med det røde stempel -->
+      <div class="footer__brand">
+        <span class="logo__stamp" aria-hidden="true">S</span>
+        <div>
+          <p class="footer__navn">Sander Stage-Steffensen</p>
+          <p class="footer__tekst">Content creator · Odense</p>
+        </div>
+      </div>
+
+      <!-- Kontakt -->
+      <div>
+        <p class="footer__titel">Kontakt</p>
+        <ul class="footer__liste">
+          <li><a href="mailto:Sanderman2003@gmail.com">Sanderman2003@gmail.com</a></li>
+          <li><a href="tel:+4520936009">+45 20 93 60 09</a></li>
+        </ul>
+      </div>
+
+      <!-- Menuen igen -->
+      <nav aria-label="Menu i bunden">
+        <p class="footer__titel">Menu</p>
+        <ul class="footer__liste">
+          <li><a href="index.html">Forside</a></li>
+          <li><a href="projekter.html">Projekter</a></li>
+          <li><a href="om-mig.html">Om mig</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <p class="footer__bund">© 2026 Sander Stage-Steffensen</p>
+  </footer>
+
+</body>
+</html>
