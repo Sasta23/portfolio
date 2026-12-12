@@ -23,8 +23,7 @@
         #6B  Ét projektkort
    #7   Mobil og tablet
    #8   Tilgængelighed
-   #9   Projekthjulet (projekter.html)
-        #9A–9D  Ramme, liste, hjul, animationer
+   #9   Projekter (projekter.html)
    #10  Projektsiderne (hammerslag.html m.fl.)
         #10A Ramme   #10B Top   #10C Hero   #10D Tekst
         #10E Procesbilleder   #10F Næste projekt   #10G Mobil
@@ -150,7 +149,7 @@ body {
 .nav__link {
   position: relative;                    /* så ::before kan placeres bag teksten */
   display: block;
-  padding: .55rem 1.5rem;                /* STØRRELSE på feltet: højde  bredde */
+  padding: .75rem 1.5rem;                /* STØRRELSE på feltet: højde  bredde */
   color: var(--blaek);
   font-weight: 600;
   text-decoration: none;
@@ -163,14 +162,14 @@ body {
    Så skrår kun boksen – teksten står lige. */
 .nav__link::before {
   content: "";                           /* skal være der, ellers vises ::before ikke */
-  position: absolute;
+  position: absolute;                             /* ingen ekstra kant */
   inset: 0;                              /* fylder hele linket */
   z-index: -1;                           /* ligger bagved teksten */
   border: var(--streg) solid var(--blaek);
   background: var(--papir);
   transform: skewX(var(--skraa));        /* gør boksen skrå */
   transition:
-    transform .35s cubic-bezier(.3, 1.4, .5, 1),   /* lille "fjedrende" bevægelse */
+    transform .35s cubic-bezier(.3, 2.4, .5, 1),   /* lille "fjedrende" bevægelse */
     box-shadow .35s,
     background-color .2s;
 }
@@ -233,12 +232,9 @@ body {
   background: var(--roed);
   border-color: var(--roed);
   color: var(--papir);
-  box-shadow: 4px 4px 0 var(--blaek);
+  box-shadow: 4px 4px 0 var(--blaek), 0 0 40px var(--roed);  /* hård skygge + rød glød */
   transform: translate(-2px, -2px);      /* løfter sig lidt */
   outline: none;
-  animation: shift 3s infinite;                       /* den lille bevægelse i baggrunden */
-  box-shadow: 0 0 40px #B83830;  /* rød glød */
-
 }
 
 /* Ved hover "åbner" konvolutten: lukket flap skjules, åben vises */
@@ -376,11 +372,19 @@ body {
   --shadow: var(--roed);                 /* rød skygge */
   align-self: start;                     /* billedet sidder øverst */
   filter: drop-shadow(10px 10px 0 var(--shadow));
+  transition:
+    scale .5s cubic-bezier(.3, 1.4, .5, 1),   /* blød, lidt fjedrende */
+    filter .3s ease; 
 }
-.hero__media img { aspect-ratio: 4 / 5; }   /* stående format */
+
+.hero__media img { 
+  aspect-ratio: 4 / 5; 
+  transition: transform 0.3s ease-in-out;
+}   /* stående format */
 .hero__media:hover {
-  --cut: 2rem;
+  --cut: 3rem;
   filter: drop-shadow(14px 14px 0 var(--shadow));
+  scale: 1.01;
 }
 
 
@@ -484,7 +488,13 @@ body {
 .btn--ghost {
   color: var(--blaek);
 }
-.btn--ghost:hover,
+.btn--ghost:hover{
+  box-shadow: 4px 4px 0 var(--blaek), 0 0 40px var(--roed);  /* hård skygge + rød glød */
+  transform: translate(-2px, -2px);
+  background: var(--roed);
+  border-color: var(--roed);
+  color: var(--papir);
+}
 .btn--ghost:focus-visible {
   background: var(--blaek);
   color: var(--papir);
@@ -721,10 +731,28 @@ body {
 }
 .project__link:focus-visible { outline: 2px solid var(--roed); outline-offset: 6px; }
 
+/*hr fordelings streg*/
+.project__hr{
+  content: "";
+  display: block;
+  width: min(300rem, 70%);
+  height: 2px;
+  margin: 1.6rem auto 0;
+  background: var(--roed);
+  transform: skewX(var(--skraa));
+  grid-column: 1 / -1;                     /* går over hele gitteret */
+}
+
+
 /* Billedet */
 .project__media { 
   --cut: 2.5rem; 
-  
+  transition:
+    scale .5s cubic-bezier(.3, 1.4, .5, 1),   /* blød, lidt fjedrende */
+    filter .3s ease; 
+}
+.project__media:hover{
+  scale: 1.01;
 }
 .project__media img,
 .project__media video { aspect-ratio: 16 / 9; }   /* alle kort samme format */
@@ -849,21 +877,17 @@ body {
 
 
 /* ==========================================================
-   #9  PROJEKTHJULET (projekter.html)
-   ----------------------------------------------------------
-   DEL 1 = en almindelig liste med billeder.
-           Den virker i ALLE browsere og på mobil.
-   DEL 2 = gør listen til et hjul. Kun på store skærme
-           og i browsere, der kan scroll-animationer.
+   #9  PROJEKTER (projekter.html)
+   Siden genbruger projektkortene fra forsiden (#6):
+   .udvalgte__grid + .project. Her styles kun rammen og titlen.
    ========================================================== */
-
-/* ---------- #9A  Rammen og overskriften ---------- */
-.hjul-sektion {
+.projekter {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 3rem clamp(1rem, 4vw, 2.5rem) 4rem;
+  padding: 3rem clamp(1rem, 4vw, 2.5rem) 5rem;
 }
-.hjul-sektion__titel {
+
+.projekter__titel {
   margin: 0;
   font-size: clamp(2.5rem, 6vw, 4.5rem);
   font-weight: 900;
@@ -871,212 +895,24 @@ body {
   text-transform: uppercase;
   text-align: center;
 }
-.hjul-sektion__titel::after {
+
+/* Skrå streg under titlen – samme som på projektsiderne */
+.projekter__titel::after {
   content: "";
   display: block;
-  width: 20rem;
+  width: min(20rem, 70%);
   height: 3px;
-  margin: 1.6rem auto 2.5rem;
-  background: var(--blaek);
+  margin: 1.6rem auto 0;
+  background: var(--roed);
   transform: skewX(var(--skraa));
-
 }
-.hjul-sektion__hint {
-  display: none;                         /* vises kun ved hjulet (#9C) */
-  margin: .4rem 0 2rem;
-  color: var(--roed);
-  font-size: .8rem;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+
+.projekter__intro {
+  max-width: 52ch;
+  margin: 1.8rem auto 3.5rem;
+  color: var(--graa);
+  line-height: 1.6;
   text-align: center;
-}
-
-
-/* ---------- #9B  DEL 1: almindelig liste ---------- */
-.hjul__liste {
-  margin: 0;
-  padding: 0;
-  list-style: none;                      /* fjerner tallene */
-}
-
-/* Ét projekt: navn + tags på én linje, billedet under */
-.hjul__punkt {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.5rem 0;
-  border-bottom: var(--streg) solid var(--blaek);
-}
-
-.hjul__navn {
-  color: var(--blaek);
-  font-size: clamp(2rem, 5vw, 3.8rem);
-  font-weight: 900;
-  letter-spacing: -.02em;
-  text-decoration: none;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.hjul__navn:hover { color: var(--roed); }
-
-/* Tags i skrå felter, ligesom menuen */
-.hjul__tags {
-  display: block;
-  gap: .5rem;
-  position: relative;                          /* så ::before kan placeres bag teksten */
-  z-index: 111;                              /* så de ligger over billedet */
-}
-.hjul__tags span {
-  position: relative;
-  padding: .2rem .8rem;
-  font-size: .75rem;
-  font-weight: 600;
-  isolation: isolate;
-}
-.hjul__tags span::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border: 1px solid var(--blaek);
-  transform: skewX(var(--skraa));
-}
-
-/* Linket rundt om billedet fylder hele bredden under navnet */
-.hjul__billede-link {
-  display: block;
-  flex-basis: 100%;
-}
-
-.hjul__billede {
-  --cut: 2.5rem;                                    /* skrå hjørner */
-  --shadow: var(--roed);                            /* rød skygge */
-  position: relative;                               /* så ::before kan ligge bag billedet */
-  padding: 3px;                                     /* plads til den sorte kant */
-  filter: drop-shadow(10px 10px 0 var(--shadow));   /* rød skygge – som på forsiden */
-}
-
-/* Tynd sort kant rundt om billedet – så man kan se formen,
-   også når billedet selv er lyst (fx Procesportfolio) */
-.hjul__billede::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--blaek);
-  clip-path: var(--shape);               /* samme skrå hjørner som billedet */
-}
-
-/* HOVER: når musen er over et projekt, "vågner" billedet:
-   hjørnerne bliver mindre, det vipper lidt, og skyggen vokser */
-.hjul__billede img { transition: clip-path .45s cubic-bezier(.3, 1.4, .5, 1), scale .5s; }
-
-.hjul__punkt:hover .hjul__billede {
-  --cut: 1.25rem;
-  filter: drop-shadow(14px 14px 0 var(--shadow));
-  rotate: -1.5deg;
-}
-.hjul__punkt:hover .hjul__billede img { 
-  scale: 1.03; 
-  }
-  
-.hjul__billede { 
-  transition: filter .3s, rotate .45s cubic-bezier(.3, 1.4, .5, 1); 
-}
-.project__link:hover .project__media {
-  --cut: 1rem;
-  filter: drop-shadow(10px 10px 0 var(--roed));
-}
-.project__link:hover .project__title { background-size: 100% 3px; }
-
-
-/* ---------- #9C  DEL 2: hjulet ----------
-   @supports  = kun hvis browseren kan scroll-animationer
-   @media     = kun på skærme bredere end 760px,
-                og kun hvis brugeren ikke har slået animationer fra */
-@supports (animation-timeline: view()) {
-  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-
-    .hjul-sektion__hint { display: block; }
-
-    /* Rammen: en fast højde, som listen scroller inden i */
-    .hjul {
-      position: relative;                /* billederne placeres ud fra denne */
-      height: 70vh;
-    }
-
-    /* Listen bliver en scroll-boks, der "snapper" til hvert navn */
-    .hjul__liste {
-      height: 100%;
-      padding: calc(35vh - 4rem) 0;      /* luft over og under, så 1. og sidste navn kan stå i midten (halvdelen af 8rem) */
-      overflow-y: auto;                  /* listen scroller */
-      scroll-snap-type: y mandatory;     /* stopper altid på et navn */
-      scrollbar-width: none;             /* skjuler scrollbaren */
-      padding-right: min(42vw, 500px);   /* plads til billedet i højre side – så navne og billede aldrig overlapper */
-      /* toner navnene ud i toppen og bunden */
-      mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
-    }
-
-    .hjul__punkt {
-      flex-wrap: nowrap;
-      height: 8rem;                      /* afstand mellem navnene – højere end ét musehjuls-hak, så man ikke springer over */
-      padding: 0;
-      border: 0;
-      scroll-snap-align: center;         /* navnet snapper til midten */
-      scroll-snap-stop: always;          /* stopper ved HVERT navn – springer ikke over */
-      view-timeline: --punkt block;      /* hvert navn får sin egen "tidslinje" */
-    }
-
-    /* Navnet drejer ind og ud – styret af scroll, ikke af tid */
-    .hjul__navn {
-      font-size: clamp(2rem, 4vw, 3.2rem);   /* lidt mindre, så lange navne kan være ved siden af billedet */
-      transform-origin: left center;
-      animation: hjul-navn linear both;
-      animation-timeline: --punkt;
-    }
-
-    /* Tags vises kun, når navnet står i midten */
-    .hjul__tags {
-      animation: hjul-vis linear both;
-      animation-timeline: --punkt;
-    }
-
-    /* Billedet ligger fast i højre side og toner ind ved det midterste navn */
-    .hjul__billede {
-      position: absolute;
-      top: 50%;
-      right: 2%;
-      width: min(38vw, 460px);
-      translate: 0 -50%;                 /* lodret centreret */
-      animation: hjul-billede linear both;
-      animation-timeline: --punkt;
-    }
-  }
-}
-
-
-/* ---------- #9D  Animationerne ----------
-   0% = navnet er nederst · 50% = i midten · 100% = øverst */
-@keyframes hjul-navn {
-  0%   { transform: rotate(14deg) scale(.6);  opacity: .2; }
-  50%  { transform: none;                     opacity: 1; }
-  100% { transform: rotate(-14deg) scale(.6); opacity: .2; }
-}
-
-@keyframes hjul-vis {
-  0%, 40%   { opacity: 0; }
-  50%       { opacity: 1; }
-  60%, 100% { opacity: 0; }
-}
-
-/* visibility: hidden gør de usynlige billeder uklikbare,
-   så man altid klikker på det billede, man kan se */
-@keyframes hjul-billede {
-  0%, 40%   { opacity: 0; transform: translateY(30px) scale(.95);  visibility: hidden; }
-  50%       { opacity: 1; transform: none;                         visibility: visible; }
-  60%, 100% { opacity: 0; transform: translateY(-30px) scale(.95); visibility: hidden; }
 }
 
 
@@ -1148,7 +984,7 @@ body {
   text-transform: uppercase;
 }
 .case__titel {
-  margin: 0 0 1.5rem;
+  margin: 0 0 3rem;
   font-size: clamp(2.8rem, 7vw, 6rem);
   overflow-wrap: break-word;             /* et meget langt ord brydes hellere end at stikke ud */
   font-weight: 900;
@@ -1208,6 +1044,42 @@ body {
   gap: 2.5rem;
   margin-bottom: 4rem;
 }
+
+.case__vigtigt .case__h2{
+  display: block;                          /* almindelig tekst i stedet for flex */
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.3;
+}
+
+.case__vigtigt .case__h2::before{
+  display: none;                           /* fjern den lille røde firkant her */
+}
+
+.case__vigtigt .case__h2 span{
+   position: relative;
+  display: inline-block;
+  padding: 0 .14em;
+  color: var(--papir);
+  isolation: isolate;
+}
+
+.case__vigtigt .case__h2 span::before {
+  content: "";
+  position: absolute;
+  inset: .04em 0 0;
+  z-index: -1;
+  background: var(--blaek);
+  transform: skewX(var(--skraa));
+  box-shadow: .07em .07em 0 var(--roed);
+}
+
+.case__vigtigt{
+  grid-column: 1 / -1;                     /* går over HELE bredden */
+  max-width: 60ch;
+  margin: 1.5rem auto 0;
+  text-align: center;
+}
+
 .case__tekst p {
   margin: 0;
   color: var(--graa);
@@ -1222,7 +1094,6 @@ body {
   margin: 0 0 1rem;
   font-size: 1.4rem;
   font-weight: 900;
-  text-transform: uppercase;
 }
 .case__h2::before {
   content: "";
@@ -1364,7 +1235,7 @@ body {
 
 /* Billedet: skrå hjørner og rød skygge (fra #4) */
 .om__billede {
-  --cut: 4rem;
+  --cut: 3rem;
   --shadow: var(--roed);
   filter: drop-shadow(10px 10px 0 var(--shadow));
 }

@@ -60,118 +60,164 @@
   <main>
 
     <!-- ======================================================
-         #9  PROJEKTHJULET
-         Hvert projekt er ét <li class="hjul__punkt">.
-         Kopiér et helt <li> … </li> for at tilføje et projekt.
-         Navnet linker til projektets egen side.
+         #9  PROJEKTER
+         Samme kort som "Udvalgte projekter" på forsiden.
+         Kopiér en hel <article> … </article> for at tilføje et projekt.
          ====================================================== -->
-    <section class="hjul-sektion">
+    <section class="projekter">
 
-      <h1 class="hjul-sektion__titel">Projekter</h1>
-      <p class="hjul-sektion__hint">Scroll i listen ↕</p>
+      <h1 class="projekter__titel">Projekter</h1>
+      <p class="projekter__intro">Et udvalg af mine projekter fra uddannelsen og egne kanaler. Klik på et projekt for at se hele casen.</p>
 
-      <div class="hjul">
-        <ol class="hjul__liste">
+      <div class="udvalgte__grid">
 
-          <!-- ---------- Projekt 1 ---------- -->
-          <li class="hjul__punkt">
-            <a href="hammerslag.html" class="hjul__navn">Hammerslag</a>
-            <span class="hjul__tags"><span>3D</span><span>Spil</span></span>
-            <!-- Billedet er også et link (tabindex="-1": man tabber kun til navnet) -->
-            <a href="hammerslag.html" class="hjul__billede-link" tabindex="-1" aria-hidden="true">
-              <figure class="hjul__billede shape shape--cut">
-                <img src="Billeder/01_hammerslag/hammerslag-retssalen.webp"
-                     alt="3D-model af den historiske retssal i Faaborg"
-                     width="1024" height="576" loading="lazy">
-              </figure>
-            </a>
-          </li>
+        <!-- ---------- Projekt 01 ---------- -->
+        <article class="project">
+          <a href="hammerslag.html" class="project__link">
+            <figure class="project__media shape shape--cut">
+              <img src="Billeder/01_hammerslag/hammerslag-retssalen.webp"
+                   alt="3D-model af den historiske retssal i Faaborg"
+                   width="1024" height="576" loading="lazy">
+            </figure>
+            <div class="project__body">
+              <p class="project__nr">01</p>
+              <h2 class="project__title">Hammerslag</h2>
+              <p class="project__text">Et rollespil til Øhavsmuseets historiske retssal, hvor besøgende selv fører en sag.</p>
+              <ul class="project__tags">
+                <li>3D</li>
+                <li>Spil</li>
+                <li>Formidling</li>
+              </ul>
+            </div>
+          </a>
+        </article>
 
-          <!-- ---------- Projekt 2 ---------- -->
-          <li class="hjul__punkt">
-            <a href="moving-art.html" class="hjul__navn">Moving Art</a>
-            <span class="hjul__tags"><span>Motion</span><span>AE</span></span>
-            <!-- Billedet er også et link (tabindex="-1": man tabber kun til navnet) -->
-            <a href="moving-art.html" class="hjul__billede-link" tabindex="-1" aria-hidden="true">
-              <figure class="hjul__billede shape shape--cut">
-                <img src="Billeder/03_moving-art/moving-art-vaerket.webp"
-                     alt="Ukiyo-e-maleri med flod og bjerge"
-                     width="1086" height="1448" loading="lazy">
-              </figure>
-            </a>
-          </li>
+        <!-- ---------- Projekt 02 ---------- -->
+        <article class="project">
+          <a href="moving-art.html" class="project__link">
+            <figure class="project__media shape shape--cut-mirror">
+              <img src="Billeder/03_moving-art/moving-art-vaerket.webp"
+                   alt="Ukiyo-e-maleri med flod og bjerge"
+                   width="1086" height="1448" loading="lazy">
+            </figure>
+            <div class="project__body">
+              <p class="project__nr">02</p>
+              <h2 class="project__title">Moving Art</h2>
+              <p class="project__text">Et Ukiyo-e-maleri gjort levende i After Effects. Vandt prisen for Bedste historie.</p>
+              <ul class="project__tags">
+                <li>Motion</li>
+                <li>After Effects</li>
+                <li>Animation</li>
+              </ul>
+            </div>
+          </a>
+        </article>
 
-          <!-- ---------- Projekt 3 ---------- -->
-          <li class="hjul__punkt">
-            <a href="dyrehotel.html" class="hjul__navn">Dyrehotel</a>
-            <span class="hjul__tags"><span>Web</span><span>Redesign</span></span>
-            <!-- Billedet er også et link (tabindex="-1": man tabber kun til navnet) -->
-            <a href="dyrehotel.html" class="hjul__billede-link" tabindex="-1" aria-hidden="true">
-              <figure class="hjul__billede shape shape--cut">
-                <img src="Billeder/02_redesign-dyrehotel/redesign-foer-efter.webp"
-                     alt="Dyrehotellets hjemmeside før og efter redesign"
-                     width="1600" height="1131" loading="lazy">
-              </figure>
-            </a>
-          </li>
+        <!-- ---------- Projekt 03 ---------- -->
+        <article class="project">
+          <a href="dyrehotel.html" class="project__link">
+            <figure class="project__media shape shape--octagon">
+              <img src="Billeder/02_redesign-dyrehotel/redesign-foer-efter.webp"
+                   alt="Dyrehotellets hjemmeside før og efter redesign"
+                   width="1600" height="1131" loading="lazy">
+            </figure>
+            <div class="project__body">
+              <p class="project__nr">03</p>
+              <h2 class="project__title">Dyrehotel</h2>
+              <p class="project__text">Redesign af Dyrehotel Thorndahls hjemmeside til et roligt, tillidsvækkende udtryk.</p>
+              <ul class="project__tags">
+                <li>Web</li>
+                <li>Redesign</li>
+                <li>UX</li>
+              </ul>
+            </div>
+          </a>
+        </article>
+        <hr class="project__hr">
+        <!-- ---------- Projekt 04 ---------- -->
+        <article class="project">
+          <a href="stop-motion.html" class="project__link">
+            <figure class="project__media shape shape--cut">
+              <img src="Billeder/04_stop-motion/stopmotion-kulisse.webp"
+                   alt="Kulissen til stop motion-filmen"
+                   width="1200" height="1600" loading="lazy">
+            </figure>
+            <div class="project__body">
+              <p class="project__nr">04</p>
+              <h2 class="project__title">Stop motion</h2>
+              <p class="project__text">En kort film med figurer i modellervoks og en hjemmelavet scene, optaget billede for billede.</p>
+              <ul class="project__tags">
+                <li>Film</li>
+                <li>Stop motion</li>
+                <li>Kulisse</li>
+              </ul>
+            </div>
+          </a>
+        </article>
 
-          <!-- ---------- Projekt 4 ---------- -->
-          <li class="hjul__punkt">
-            <a href="stop-motion.html" class="hjul__navn">Stop motion</a>
-            <span class="hjul__tags"><span>Film</span></span>
-            <!-- Billedet er også et link (tabindex="-1": man tabber kun til navnet) -->
-            <a href="stop-motion.html" class="hjul__billede-link" tabindex="-1" aria-hidden="true">
-              <figure class="hjul__billede shape shape--cut">
-                <img src="Billeder/04_stop-motion/stopmotion-kulisse.webp"
-                     alt="Kulissen til stop motion-filmen"
-                     width="1200" height="1600" loading="lazy">
-              </figure>
-            </a>
-          </li>
+        <!-- ---------- Projekt 05 ---------- -->
+        <article class="project">
+          <a href="tone-of-voice.html" class="project__link">
+            <figure class="project__media shape shape--cut-mirror">
+              <img src="Billeder/05_tone-of-voice/tov-sko-design.webp"
+                   alt="Skodesign fra Tone of Voice-projektet"
+                   width="1600" height="1005" loading="lazy">
+            </figure>
+            <div class="project__body">
+              <p class="project__nr">05</p>
+              <h2 class="project__title">Tone of Voice</h2>
+              <p class="project__text">En workshop om, hvordan et brand lyder, og hvordan stemmen bliver til konkret design.</p>
+              <ul class="project__tags">
+                <li>Branding</li>
+                <li>Workshop</li>
+                <li>Design</li>
+              </ul>
+            </div>
+          </a>
+        </article>
 
-          <!-- ---------- Projekt 5 ---------- -->
-          <li class="hjul__punkt">
-            <a href="tone-of-voice.html" class="hjul__navn">Tone of Voice</a>
-            <span class="hjul__tags"><span>Branding</span></span>
-            <!-- Billedet er også et link (tabindex="-1": man tabber kun til navnet) -->
-            <a href="tone-of-voice.html" class="hjul__billede-link" tabindex="-1" aria-hidden="true">
-              <figure class="hjul__billede shape shape--cut">
-                <img src="Billeder/05_tone-of-voice/tov-sko-design.webp"
-                     alt="Skodesign fra Tone of Voice-projektet"
-                     width="1600" height="1005" loading="lazy">
-              </figure>
-            </a>
-          </li>
+        <!-- ---------- Projekt 06 ---------- -->
+        <article class="project">
+          <a href="procesportfolio.html" class="project__link">
+            <figure class="project__media shape shape--octagon">
+              <img src="Billeder/07_procesportfolio/procesportfolio-hero.webp"
+                   alt="Forsiden af min procesportfolio"
+                   width="1440" height="900" loading="lazy">
+            </figure>
+            <div class="project__body">
+              <p class="project__nr">06</p>
+              <h2 class="project__title">Procesportfolio</h2>
+              <p class="project__text">Min procesportfolio i WordPress med projekter, procesbilleder og refleksioner.</p>
+              <ul class="project__tags">
+                <li>Web</li>
+                <li>WordPress</li>
+                <li>Proces</li>
+              </ul>
+            </div>
+          </a>
+        </article>
+        <hr class="project__hr">
+        <!-- ---------- Projekt 07 ---------- -->
+        <article class="project">
+          <a href="content-creator.html" class="project__link">
+            <figure class="project__media shape shape--cut">
+              <img src="Billeder/08_portraet/portraet-plysbamse.webp"
+                   alt="Sander tager en selfie med en plysbamse"
+                   width="1050" height="1400" loading="lazy">
+            </figure>
+            <div class="project__body">
+              <p class="project__nr">07</p>
+              <h2 class="project__title">Content creator</h2>
+              <p class="project__text">Min egen TikTok-kanal, DetBareSander, med over 45.000 visninger på kort tid.</p>
+              <ul class="project__tags">
+                <li>TikTok</li>
+                <li>Content</li>
+                <li>45K+</li>
+              </ul>
+            </div>
+          </a>
+        </article>
 
-          <!-- ---------- Projekt 6 ---------- -->
-          <li class="hjul__punkt">
-            <a href="procesportfolio.html" class="hjul__navn">Procesportfolio</a>
-            <span class="hjul__tags"><span>Web</span> <br><span>Kode</span></span>
-            <!-- Billedet er også et link (tabindex="-1": man tabber kun til navnet) -->
-            <a href="procesportfolio.html" class="hjul__billede-link" tabindex="-1" aria-hidden="true">
-              <figure class="hjul__billede shape shape--cut">
-                <img src="Billeder/07_procesportfolio/procesportfolio-hero.webp"
-                     alt="Forsiden af min procesportfolio"
-                     width="1440" height="900" loading="lazy">
-              </figure>
-            </a>
-          </li>
-
-          <!-- ---------- Projekt 7 ---------- -->
-          <li class="hjul__punkt">
-            <a href="content-creator.html" class="hjul__navn">Content creator</a>
-            <span class="hjul__tags"><span>TikTok</span> <br><span>45K+</span></span>
-            <!-- Billedet er også et link (tabindex="-1": man tabber kun til navnet) -->
-            <a href="content-creator.html" class="hjul__billede-link" tabindex="-1" aria-hidden="true">
-              <figure class="hjul__billede shape shape--cut">
-                <img src="Billeder/08_portraet/portraet-plysbamse.webp"
-                     alt="Sander tager en selfie med en plysbamse"
-                     width="1050" height="1400" loading="lazy">
-              </figure>
-            </a>
-          </li>
-
-        </ol>
       </div>
     </section>
 
