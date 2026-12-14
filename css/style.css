@@ -344,6 +344,8 @@ body {
   align-self: start;
 }
 
+.hero__visual .hero__media { pointer-events: none; }
+
 .ideer {
   margin: 0;
   padding: 0;
