@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<!-- ==========================================================
+     STUDIEGRUPPE.HTML – Studiegruppen i Projekt 3
+     ----------------------------------------------------------
+     Samme header og footer som de andre sider.
+     Bruger projektsidernes klasser (#10) + #15 til feedback-kortene.
+     ========================================================== -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studiegruppe i P3 – Sander Stage-Steffensen</title>
+  <meta name="description" content="Sådan brugte jeg min studiegruppe til feedback og sparring under Projekt 3 på Multimediedesign.">
+
+  <!-- Skrifttypen Inter fra Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Min CSS – den samme som alle andre sider -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ========================================================
+       #3  HEADER – samme som på alle sider
+       ======================================================== -->
+  <header class="site-header">
+
+    <a href="index.html" class="logo">
+      <span class="logo__stamp">S</span>
+      <span class="logo__name">Sander<br>Stage-Steffensen</span>
+    </a>
+
+    <nav class="nav" aria-label="Hovedmenu">
+      <ul class="nav__list">
+        <li><a href="index.html" class="nav__link">Forside</a></li>
+        <li><a href="projekter.html" class="nav__link">Projekter</a></li>
+        <li><a href="om-mig.html" class="nav__link">Om mig</a></li>
+      </ul>
+    </nav>
+
+    <a href="kontakt.html" class="mail" aria-label="Kontakt mig">
+      <svg class="mail__icon" viewBox="0 0 32 24" aria-hidden="true">
+        <rect x="1" y="5" width="30" height="18" />
+        <path class="mail__flap mail__flap--closed" d="M1 5l15 10L31 5" />
+        <path class="mail__flap mail__flap--open" d="M1 5L16 -4L31 5" />
+      </svg>
+      <span class="mail__text">Kontakt mig</span>
+    </a>
+
+  </header>
+
+
+  <main class="case">
+
+    <!-- ======================================================
+         #10A  TOPPEN – titel, intro og fakta
+         ====================================================== -->
+    <a href="index.html" class="case__tilbage">← Forside</a>
+
+    <div class="case__top">
+      <div>
+        <p class="case__kicker">Projekt 3 · Studiegruppe · 2026</p>
+        <h1 class="case__titel">Studiegruppe</h1>
+        <p class="case__lead">Under eksamensprojektet mødtes min studiegruppe for at tale om vores fremgang, vise hinanden vores hjemmesider og give hinanden feedback.</p>
+      </div>
+
+      <dl class="case__fakta">
+        <dt>Gruppe</dt>
+        <dd>Felix, Linus, Nicholas, Sylas, Mark, Marius og mig</dd>
+        <dt>Forløb</dt>
+        <dd>Projekt 3 – eksamensprojektet</dd>
+        <dt>Form</dt>
+        <dd>Møder, sparring og feedback</dd>
+        <dt>År</dt>
+        <dd>2026</dd>
+      </dl>
+    </div>
+
+
+    <!-- ======================================================
+         #10D  TEKST – sådan arbejdede vi
+         ====================================================== -->
+    <div class="case__tekst">
+      <section>
+        <h2 class="case__h2">Sådan arbejdede vi</h2>
+        <p>Vi mødtes undervejs i projektet og fortalte, hvor langt vi var. Hver især viste sin hjemmeside, og de andre gav feedback på design, opbygning og kode.</p>
+      </section>
+      <section>
+        <h2 class="case__h2">Inspiration fra hinanden</h2>
+        <p>Det var lærerigt at se, hvordan de andre løste de samme opgaver. Marius' projektoversigt inspirerede mig til at bygge mine projektkort i samme format.</p>
+      </section>
+    </div>
+
+
+    <!-- ======================================================
+         #10E  INSPIRATION – Marius' projektoversigt
+         ====================================================== -->
+    <figure class="sg-inspiration shape shape--cut">
+      <img src="Billeder/09_studiegruppe/marius-projektoversigt.webp"
+           alt="Marius' projektoversigt med seks projektkort"
+           width="1320" height="939" loading="lazy">
+    </figure>
+    <p class="sg-inspiration__tekst">Marius' projektoversigt, som inspirerede mine projektkort.</p>
+
+
+    <!-- ======================================================
+         #15  FEEDBACK – hvad jeg fik at vide, og hvad jeg gjorde
+         ====================================================== -->
+    <section class="feedback">
+      <h2 class="case__h2">Feedback, jeg fik</h2>
+      <ul class="feedback__liste">
+          <li class="feedback__kort">
+            <p class="feedback__nr">01</p>
+            <h3 class="feedback__titel">Feedback om projektkortene</h3>
+            <!-- UDFYLD: Hvem sagde det, og hvad sagde de? -->
+            <p class="feedback__citat">[Navn]: "[Skriv feedbacken her]"</p>
+            <p class="feedback__label">Det gjorde jeg</p>
+            <p class="feedback__tekst">Jeg byggede projektkortene i samme format som Marius: billede øverst, titel med nummer og værktøjer under. Tags står nu på samme linje på alle kort.</p>
+          </li>
+
+          <li class="feedback__kort">
+            <p class="feedback__nr">02</p>
+            <h3 class="feedback__titel">Feedback om projektsiden</h3>
+            <!-- UDFYLD: Hvem sagde det, og hvad sagde de? -->
+            <p class="feedback__citat">[Navn]: "[Skriv feedbacken her]"</p>
+            <p class="feedback__label">Det gjorde jeg</p>
+            <p class="feedback__tekst">Jeg erstattede mit scroll-hjul med et enkelt gitter med skillelinjer, så det er lettere at få overblik og siden validerer.</p>
+          </li>
+
+          <li class="feedback__kort">
+            <p class="feedback__nr">03</p>
+            <h3 class="feedback__titel">Feedback om luft og læsbarhed</h3>
+            <!-- UDFYLD: Hvem sagde det, og hvad sagde de? -->
+            <p class="feedback__citat">[Navn]: "[Skriv feedbacken her]"</p>
+            <p class="feedback__label">Det gjorde jeg</p>
+            <p class="feedback__tekst">Jeg gav projektsiderne mere luft mellem titel, tekst og fakta-boks.</p>
+          </li>
+
+          <li class="feedback__kort">
+            <p class="feedback__nr">04</p>
+            <h3 class="feedback__titel">Feedback om mobilvisningen</h3>
+            <!-- UDFYLD: Hvem sagde det, og hvad sagde de? -->
+            <p class="feedback__citat">[Navn]: "[Skriv feedbacken her]"</p>
+            <p class="feedback__label">Det gjorde jeg</p>
+            <p class="feedback__tekst">Jeg testede siden i fem skærmbredder og rettede de steder, hvor tekst stak ud på mobil.</p>
+          </li>
+      </ul>
+    </section>
+
+
+    <!-- ======================================================
+         #10D  REFLEKSION
+         ====================================================== -->
+    <div class="case__tekst">
+      <section class="case__vigtigt">
+        <h2 class="case__h2">Hvad jeg tager <span>med</span></h2>
+        <p>Det var godt at kunne sparre med andre, både at give feedback og at modtage den. Når andre kigger på min side, ser de ting, jeg selv er blevet blind for. Og når jeg giver feedback, bliver jeg selv bedre til at se, hvad der virker.</p>
+      </section>
+    </div>
+
+
+    <!-- ======================================================
+         #10F  NÆSTE
+         ====================================================== -->
+    <a href="projekter.html" class="case__naeste">
+      <span><small>Se også</small><strong>Mine projekter</strong></span>
+      <span class="case__pil" aria-hidden="true">→</span>
+    </a>
+
+  </main>
+
+
+  <!-- ========================================================
+       #12  FOOTER – samme på alle sider
+       Navn, kontakt (mail + telefon) og menuen igen i bunden.
+       mailto: åbner mailprogrammet · tel: ringer op på mobil
+       ======================================================== -->
+  <footer class="site-footer">
+    <div class="footer__inner">
+
+      <!-- Navn med det røde stempel -->
+      <div class="footer__brand">
+        <span class="logo__stamp" aria-hidden="true">S</span>
+        <div>
+          <p class="footer__navn">Sander Stage-Steffensen</p>
+          <p class="footer__tekst">Content creator · Odense</p>
+        </div>
+      </div>
+
+      <!-- Kontakt -->
+      <div>
+        <p class="footer__titel">Kontakt</p>
+        <ul class="footer__liste">
+          <li><a href="mailto:Sanderman2003@gmail.com">Sanderman2003@gmail.com</a></li>
+          <li><a href="tel:+4520936009">+45 20 93 60 09</a></li>
+        </ul>
+      </div>
+
+      <!-- Menuen igen -->
+      <nav aria-label="Menu i bunden">
+        <p class="footer__titel">Menu</p>
+        <ul class="footer__liste">
+          <li><a href="index.html">Forside</a></li>
+          <li><a href="projekter.html">Projekter</a></li>
+          <li><a href="om-mig.html">Om mig</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <p class="footer__bund">© 2026 Sander Stage-Steffensen</p>
+  </footer>
+
+</body>
+</html>

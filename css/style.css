@@ -1,7 +1,5 @@
 /* ==========================================================
    STYLE.CSS – Sander Stage-Steffensen
-   ----------------------------------------------------------
-   INDHOLD  (tryk Ctrl+F og søg på fx "#3C" for at hoppe dertil)
 
    #1   Farver og variabler
    #2   Grundopsætning
@@ -32,11 +30,9 @@
    #12  Footer – bunden på alle sider
    #13  Kontakt-siden (kontakt.html)
    #14  Palette – programmer og kodesprog (om-mig.html)
+   #15  Studiegruppe (forsiden + studiegruppe.html)
 
-   HUSK: CSS læses oppefra og ned. Står den samme regel to
-   steder, vinder den nederste. Derfor ligger mobil (#7) sidst.
    ========================================================== */
-
 
 
 /* ==========================================================
@@ -45,32 +41,29 @@
    Brug dem sådan: color: var(--roed);
    ========================================================== */
 :root {
-  --papir: #F6F3EE;   /* baggrund – japansk papir */
-  --blaek: #1D1F22;   /* tekst og streger – sort blæk */
-  --roed:  #B83830;   /* accent – japansk rød */
-  --beige: #E4DFD5;   /* rolig sekundær farve */
-  --graa:  #4a4b4e;   /* blødere tekst, fx brødtekst */
+  --papir: #F6F3EE;
+  --blaek: #1D1F22;
+  --roed:  #B83830;
+  --beige: #E4DFD5;
+  --graa:  #4a4b4e;
 
-  --skraa: -18deg;    /* én vinkel, der går igen overalt */
-  --streg: 1.5px;     /* samme stregtykkelse overalt, som en tusch */
+  --skraa: -18deg;
+  --streg: 1.5px;
 }
-
 
 
 /* ==========================================================
    #2  GRUNDOPSÆTNING
    ========================================================== */
 
-/* width og height tæller padding og kant med – gør alt lettere at regne med */
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-  margin: 0;                             /* fjerner browserens standard-kant */
+  margin: 0;
   background: var(--papir);
   color: var(--blaek);
   font-family: "Inter", system-ui, sans-serif;
 }
-
 
 
 /* ==========================================================
@@ -80,11 +73,11 @@ body {
 /* ---------- #3A  Header-rammen ---------- */
 .site-header {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;   /* logo | menu | kontakt – menuen i midten */
-  align-items: center;                   /* alt på samme vandrette linje */
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   gap: 1.5rem;
-  max-width: 1200px;                     /* siden bliver ikke bredere end dette */
-  margin: 0 auto;                        /* centrerer på store skærme */
+  max-width: 1200px;
+  margin: 0 auto;
   padding: 1.4rem clamp(1rem, 4vw, 2.5rem);
   border-bottom: var(--streg) solid var(--blaek);
 }
@@ -92,7 +85,7 @@ body {
 
 /* ---------- #3B  Logo ---------- */
 .logo {
-  justify-self: start;                   /* helt til venstre */
+  justify-self: start;
   display: flex;
   align-items: center;
   gap: .7rem;
@@ -100,33 +93,31 @@ body {
   border: var(--streg) solid var(--blaek);
   border-radius: 4px;
   color: inherit;
-  text-decoration: none;    
-  transition: scale .3s ease, box-shadow .3s ease;             /* ingen understregning */
+  text-decoration: none;
+  transition: scale .3s ease, box-shadow .3s ease;
 }
 
 .logo:hover{
- scale: 1.05;                           /* logoet vokser lidt */
-  box-shadow: 4px 4px 0 var(--roed);  
+ scale: 1.05;
+  box-shadow: 4px 4px 0 var(--roed);
 }
 
-/* Det røde stempel med "S" – som et japansk hanko */
 .logo__stamp {
   display: grid;
-  place-items: center;                   /* bogstavet i midten */
+  place-items: center;
   width: 2.2rem;
   height: 2.2rem;
   background: var(--roed);
   color: var(--papir);
   font-size: 1.1rem;
   font-weight: 800;
-  transform: rotate(-4deg);              /* lidt skævt */
+  transform: rotate(-4deg);
   transition: transform .3s;
 }
 
-.logo:hover .logo__stamp { 
-  transform: rotate(0); 
-  
-  }   /* retter sig ud ved hover */
+.logo:hover .logo__stamp {
+  transform: rotate(0);
+  }
 
 .logo__name {
   font-size: .78rem;
@@ -138,51 +129,46 @@ body {
 
 /* ---------- #3C  Menu (skrå felter) ---------- */
 .nav__list {
-  display: flex;                         /* punkterne på én række */
-  gap: 1.9rem;                           /* AFSTAND mellem punkterne */
+  display: flex;
+  gap: 1.9rem;
   margin: 0;
   padding: 2px 0;
-  list-style: none;                      /* fjerner prikkerne */
-  font-size: 1.2rem;                     /* STØRRELSE på teksten */
+  list-style: none;
+  font-size: 1.2rem;
 }
 
 .nav__link {
-  position: relative;                    /* så ::before kan placeres bag teksten */
+  position: relative;
   display: block;
-  padding: .75rem 1.5rem;                /* STØRRELSE på feltet: højde  bredde */
+  padding: .75rem 1.5rem;
   color: var(--blaek);
   font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;                   /* "Om mig" deler sig ikke på to linjer */
-  isolation: isolate;                    /* holder den skrå boks BAG teksten */
+  white-space: nowrap;
+  isolation: isolate;
   transition: color .2s;
 }
 
-/* Den skrå boks er et ekstra lag (::before) bag teksten.
-   Så skrår kun boksen – teksten står lige. */
 .nav__link::before {
-  content: "";                           /* skal være der, ellers vises ::before ikke */
-  position: absolute;                             /* ingen ekstra kant */
-  inset: 0;                              /* fylder hele linket */
-  z-index: -1;                           /* ligger bagved teksten */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   border: var(--streg) solid var(--blaek);
   background: var(--papir);
-  transform: skewX(var(--skraa));        /* gør boksen skrå */
+  transform: skewX(var(--skraa));
   transition:
-    transform .35s cubic-bezier(.3, 2.4, .5, 1),   /* lille "fjedrende" bevægelse */
+    transform .35s cubic-bezier(.3, 2.4, .5, 1),
     box-shadow .35s,
     background-color .2s;
 }
 
-/* Hover: boksen retter sig ud, bliver lidt større og får en hård skygge */
 .nav__link:hover::before,
 .nav__link:focus-visible::before {
   transform: skewX(0) scale(1.08);
   box-shadow: 4px 4px 0 var(--blaek);
 }
 
-/* DEN SIDE, MAN ER PÅ (class="is-active" i HTML):
-   sort boks med rød skygge – hele tiden */
 .nav__link.is-active {
   color: var(--papir);
 }
@@ -191,15 +177,15 @@ body {
   box-shadow: 4px 4px 0 var(--roed);
 }
 .nav__link.is-active:hover::before {
-  box-shadow: 6px 6px 0 var(--roed);    /* skyggen vokser lidt ved hover */
+  box-shadow: 6px 6px 0 var(--roed);
 }
 
-.nav__link:focus-visible { outline: none; }   /* boksen viser fokus i stedet */
+.nav__link:focus-visible { outline: none; }
 
 
 /* ---------- #3D  Kontakt-knap (konvolut) ---------- */
 .mail {
-  justify-self: end;                     /* helt til højre */
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: .7rem;
@@ -211,19 +197,17 @@ body {
   font-weight: 600;
   text-decoration: none;
   transition: background-color .2s, color .2s, box-shadow .2s, transform .2s;
-
 }
 
 .mail__icon {
   width: 1.7rem;
-  overflow: visible;                     /* den åbne flap må stikke op */
+  overflow: visible;
   fill: none;
-  stroke: currentColor;                  /* stregen får samme farve som teksten */
+  stroke: currentColor;
   stroke-width: 1.8;
   stroke-linejoin: round;
 }
 
-/* Konvolutten har to flapper – den åbne er skjult til at starte med */
 .mail__flap       { transition: opacity .2s; }
 .mail__flap--open { opacity: 0; }
 
@@ -232,17 +216,14 @@ body {
   background: var(--roed);
   border-color: var(--roed);
   color: var(--papir);
-  box-shadow: 4px 4px 0 var(--blaek), 0 0 40px var(--roed);  /* hård skygge + rød glød */
-  transform: translate(-2px, -2px);      /* løfter sig lidt */
+  box-shadow: 4px 4px 0 var(--blaek), 0 0 40px var(--roed);
+  transform: translate(-2px, -2px);
   outline: none;
 }
 
-/* Ved hover "åbner" konvolutten: lukket flap skjules, åben vises */
 .mail:hover .mail__flap--closed { opacity: 0; }
 .mail:hover .mail__flap--open   { opacity: 1; }
 
-/* Kontakt-knappen på kontaktsiden (class="mail is-active"):
-   rød med åben konvolut – ligesom den aktive side i menuen */
 .mail.is-active {
   background: var(--roed);
   border-color: var(--roed);
@@ -251,7 +232,6 @@ body {
 }
 .mail.is-active .mail__flap--closed { opacity: 0; }
 .mail.is-active .mail__flap--open   { opacity: 1; }
-
 
 
 /* ==========================================================
@@ -269,25 +249,24 @@ body {
   --cut: 3rem;
   --shadow: var(--blaek);
   margin: 0;
-  /* Skyggen ligger på <figure> og ikke på <img>,
-     ellers bliver den skåret væk sammen med hjørnerne */
+
   filter: drop-shadow(6px 6px 0 var(--shadow));
   transition: filter .3s;
 }
 
 .shape img,
-.shape video {                           /* video får samme form som billeder */
+.shape video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;                   /* billedets format */
-  object-fit: cover;                     /* fylder ud uden at blive mast */
-  clip-path: var(--shape);               /* klipper formen ud – formen vælges nedenfor */
-  transition: clip-path .45s cubic-bezier(.3, 1.4, .5, 1), transform .5s;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  clip-path: var(--shape);
+  transition: clip-path .45s cubic-bezier(.3, 1.4, .5, 1);
 }
 
 .shape:hover {
-  --cut: 1.25rem;                        /* hjørnerne bliver mindre ved hover */
+  --cut: 1.25rem;
   filter: drop-shadow(10px 10px 0 var(--shadow));
 }
 
@@ -296,57 +275,29 @@ body {
    Punkterne skrives "x y" og går med uret.
    0 0 = øverst til venstre   ·   100% 100% = nederst til højre */
 
-/* 1. To skrå hjørner: øverst til venstre + nederst til højre */
 .shape--cut {
   --shape: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)),
                    calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
 }
 
-/* 2. Spejlvendt: øverst til højre + nederst til venstre */
 .shape--cut-mirror {
   --shape: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut),
                    100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
 }
 
-/* 3. Alle fire hjørner skåret af */
 .shape--octagon {
   --shape: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut),
                    100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%,
                    var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
 }
 
-/* 4. Skrå sider, som felterne i menuen */
 .shape--slant {
   --shape: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
 }
 
-/* 5. Skrå bund */
 .shape--slant-bottom {
   --shape: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), 0 100%);
 }
-
-/* 6. Billet: et hak i hver side */
-.shape--ticket {
-  --shape: polygon(0 0, 100% 0,
-                   100% calc(50% - var(--cut) / 2), calc(100% - var(--cut) / 2) 50%, 100% calc(50% + var(--cut) / 2),
-                   100% 100%, 0 100%,
-                   0 calc(50% + var(--cut) / 2), calc(var(--cut) / 2) 50%, 0 calc(50% - var(--cut) / 2));
-}
-
-/* 7. Pil mod højre – bliver spidsere ved hover */
-.shape--arrow {
-  --shape: polygon(0 0, calc(100% - var(--cut)) 0, 100% 50%,
-                   calc(100% - var(--cut)) 100%, 0 100%);
-}
-.shape--arrow:hover { --cut: 4.5rem; }
-
-/* 8. Mappe-faneblad */
-.shape--tab {
-  --shape: polygon(0 0, 40% 0, calc(40% + var(--cut)) var(--cut),
-                   100% var(--cut), 100% 100%, 0 100%);
-}
-.shape--tab:hover { --cut: 2rem; }
-
 
 
 /* ==========================================================
@@ -355,11 +306,11 @@ body {
 
 /* ---------- #5A  Layout: billede | tekstboks ---------- */
 .hero {
-  position: relative;                    /* så pilen (#5F) kan placeres i bunden */
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);   /* billede lidt smallere end tekst */
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);           /* afstand mellem billede og tekst */
+  gap: clamp(2rem, 5vw, 5rem);
   max-width: 1200px;
   margin: 0 auto;
   padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 2.5rem) 6rem;
@@ -368,19 +319,19 @@ body {
 
 /* ---------- #5B  Billedet ---------- */
 .hero__media {
-  --cut: 4.5rem;                         /* store skrå hjørner */
-  --shadow: var(--roed);                 /* rød skygge */
-  align-self: start;                     /* billedet sidder øverst */
+  --cut: 4.5rem;
+  --shadow: var(--roed);
+  align-self: start;
   filter: drop-shadow(10px 10px 0 var(--shadow));
   transition:
-    scale .5s cubic-bezier(.3, 1.4, .5, 1),   /* blød, lidt fjedrende */
-    filter .3s ease; 
+    scale .5s cubic-bezier(.3, 1.4, .5, 1),
+    filter .3s ease;
 }
 
-.hero__media img { 
-  aspect-ratio: 4 / 5; 
+.hero__media img {
+  aspect-ratio: 4 / 5;
   transition: transform 0.3s ease-in-out;
-}   /* stående format */
+}
 .hero__media:hover {
   --cut: 3rem;
   filter: drop-shadow(14px 14px 0 var(--shadow));
@@ -395,7 +346,6 @@ body {
   text-align: center;
 }
 
-/* Den lille røde linje øverst: "CONTENT CREATOR · ODENSE" */
 .hero__kicker {
   margin: 0 0 .9rem;
   color: var(--roed);
@@ -405,17 +355,15 @@ body {
   text-transform: uppercase;
 }
 
-/* "STAND OUT" */
 .hero__title {
   margin: 0 0 1.5rem;
-  font-size: clamp(3.2rem, 8vw, 6.5rem); /* mindst · skalerer · højst */
+  font-size: clamp(3.2rem, 8vw, 6.5rem);
   font-weight: 900;
   line-height: .9;
   letter-spacing: -.03em;
   text-transform: uppercase;
 }
 
-/* "OUT" står i et skråt, sort felt – samme vinkel som menuen */
 .hero__title span {
   position: relative;
   display: inline-block;
@@ -433,16 +381,14 @@ body {
   box-shadow: .07em .07em 0 var(--roed);
 }
 
-/* Den fede indledning */
 .hero__lead {
-  max-width: 30ch;                       /* ca. 30 tegn pr. linje */
+  max-width: 30ch;
   margin: 0 0 1rem;
   font-size: clamp(1.15rem, 1.8vw, 1.45rem);
   font-weight: 700;
   line-height: 1.35;
 }
 
-/* Brødteksten */
 .hero__text {
   max-width: 52ch;
   margin: 0 0 2rem;
@@ -454,24 +400,22 @@ body {
 /* ---------- #5D  Knapper ---------- */
 .hero__buttons {
   display: flex;
-  flex-wrap: wrap;                       /* går under hinanden, hvis pladsen mangler */
+  flex-wrap: wrap;
   gap: 1rem;
   margin-bottom: 2rem;
 }
 
-/* Fælles for BEGGE knapper – så de er lige store */
 .btn {
   display: inline-block;
-  padding: 1rem 1.8rem;                  /* STØRRELSE: højde  bredde */
+  padding: 1rem 1.8rem;
   border: var(--streg) solid var(--blaek);
-  font-size: 1.1rem;                     /* tekststørrelse */
+  font-size: 1.1rem;
   font-weight: 700;
   text-decoration: none;
   transition: transform .2s, box-shadow .2s, background-color .2s, color .2s;
 }
 .btn:focus-visible { outline: 2px solid var(--roed); outline-offset: 4px; }
 
-/* Rød knap: "Se mine projekter" */
 .btn--primary {
   background: var(--roed);
   border-color: var(--roed);
@@ -484,12 +428,11 @@ body {
   box-shadow: 6px 6px 0 var(--blaek);
 }
 
-/* Hul knap: "Kontakt mig" */
 .btn--ghost {
   color: var(--blaek);
 }
 .btn--ghost:hover{
-  box-shadow: 4px 4px 0 var(--blaek), 0 0 40px var(--roed);  /* hård skygge + rød glød */
+  box-shadow: 4px 4px 0 var(--blaek), 0 0 40px var(--roed);
   transform: translate(-2px, -2px);
   background: var(--roed);
   border-color: var(--roed);
@@ -504,10 +447,9 @@ body {
 /* ---------- #5E  Erfaring ---------- */
 .erfaring {
   padding-top: 1.4rem;
-  border-top: var(--streg) solid var(--blaek);   /* streg over */
+  border-top: var(--streg) solid var(--blaek);
 }
 
-/* "ERFARING" – stor og fed, med et lille skråt rødt felt foran */
 .erfaring__title {
   display: flex;
   align-items: center;
@@ -526,7 +468,6 @@ body {
   transform: skewX(var(--skraa));
 }
 
-/* Meo Studio + LZ Køreskole ved siden af hinanden */
 .erfaring__list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -539,29 +480,27 @@ body {
   line-height: 1.4;
 }
 .erfaring__list b {
-  display: block;                        /* det fede ord på sin egen linje */
+  display: block;
   margin-bottom: .2rem;
   color: var(--blaek);
   font-size: 1.05rem;
 }
 
-/* -- Dropdown "Har arbejdet med" -- */
 .erfaring__drop {
   border: var(--streg) solid var(--blaek);
 }
 
-/* Den klikbare linje */
 .erfaring__drop summary {
   display: flex;
-  justify-content: space-between;        /* tekst til venstre, plus til højre */
+  justify-content: space-between;
   align-items: center;
   padding: .8rem 1rem;
   font-weight: 700;
-  list-style: none;                      /* fjerner browserens lille trekant */
+  list-style: none;
   cursor: pointer;
   transition: background-color .2s, color .2s;
 }
-.erfaring__drop summary::-webkit-details-marker { display: none; }   /* trekanten i Safari */
+.erfaring__drop summary::-webkit-details-marker { display: none; }
 
 .erfaring__drop summary:hover,
 .erfaring__drop[open] summary {
@@ -570,7 +509,6 @@ body {
 }
 .erfaring__drop summary:focus-visible { outline: 2px solid var(--roed); outline-offset: 3px; }
 
-/* Plusset er lavet af to streger (::before og ::after) */
 .erfaring__plus {
   position: relative;
   width: 1rem;
@@ -581,15 +519,14 @@ body {
 .erfaring__plus::after {
   content: "";
   position: absolute;
-  inset: 50% 0 auto;                     /* vandret streg i midten */
+  inset: 50% 0 auto;
   height: 2px;
   margin-top: -1px;
   background: currentColor;
 }
-.erfaring__plus::after { transform: rotate(90deg); }          /* lodret streg */
-.erfaring__drop[open] .erfaring__plus { transform: rotate(135deg); }   /* plus → kryds */
+.erfaring__plus::after { transform: rotate(90deg); }
+.erfaring__drop[open] .erfaring__plus { transform: rotate(135deg); }
 
-/* Kunderne som skrå felter, ligesom menuen */
 .erfaring__kunder {
   display: flex;
   flex-wrap: wrap;
@@ -604,9 +541,9 @@ body {
   font-size: .85rem;
   font-weight: 600;
   isolation: isolate;
-  animation: glid-ind .4s both;          /* glider ind når dropdownen åbner */
+  animation: glid-ind .4s both;
 }
-.erfaring__kunder li::before {           /* den skrå boks bag teksten */
+.erfaring__kunder li::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -621,7 +558,6 @@ body {
   box-shadow: 3px 3px 0 var(--roed);
 }
 
-/* Felterne kommer ind én efter én */
 .erfaring__kunder li:nth-child(2) { animation-delay: .07s; }
 .erfaring__kunder li:nth-child(3) { animation-delay: .14s; }
 .erfaring__kunder li:nth-child(4) { animation-delay: .21s; }
@@ -630,7 +566,6 @@ body {
   from { opacity: 0; transform: translateY(-8px); }
 }
 
-/* -- YouTube-tallet: stort og rødt -- */
 .erfaring__stat {
   margin: 1.4rem 0 0;
   color: var(--graa);
@@ -651,23 +586,21 @@ body {
   position: absolute;
   left: 50%;
   bottom: 1rem;
-  translate: -50% 0;                     /* præcis i midten */
+  translate: -50% 0;
   display: grid;
   place-items: center;
   width: 2.6rem;
   height: 2.6rem;
   border: var(--streg) solid var(--blaek);
-  border-radius: 50%;                    /* rund */
+  border-radius: 50%;
   color: var(--blaek);
   text-decoration: none;
   animation: bob 2s ease-in-out infinite;
 }
 
-/* Pilen hopper roligt op og ned */
 @keyframes bob {
   50% { transform: translateY(6px); }
 }
-
 
 
 /* ==========================================================
@@ -680,11 +613,8 @@ body {
   margin: 0 auto;
   padding: 5rem clamp(1rem, 4vw, 2.5rem);
   border-top: var(--streg) solid var(--blaek);
-  
 }
 
-
-/* Overskrift til venstre, "Se alle" til højre */
 .udvalgte__top {
   display: flex;
   flex-direction: column;
@@ -706,13 +636,9 @@ body {
   color: var(--roed);
   font-weight: 700;
   text-decoration: none;
-  
 }
 .udvalgte__all:hover { text-decoration: underline; }
 
-/* Gitteret med kortene.
-   300px = mindste bredde pr. kort → 3 pr. række på stor skærm.
-   Skriv 420px, hvis du vil have 2 pr. række (fx 2×2 med 4 projekter). */
 .udvalgte__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -723,49 +649,44 @@ body {
 
 /* ---------- #6B  Ét projektkort ---------- */
 .project__link {
-  display: flex;                         /* hele kortet er klikbart … */
-  flex-direction: column;                /* … og står som en kolonne: billede, så tekst */
-  height: 100%;                          /* alle kort i en række bliver lige høje */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   color: inherit;
   text-decoration: none;
 }
 .project__link:focus-visible { outline: 2px solid var(--roed); outline-offset: 6px; }
 
-/*hr fordelings streg*/
 .project__hr{
-  content: "";
   display: block;
-  width: min(300rem, 70%);
+  width: 70%;
   height: 2px;
   margin: 1.6rem auto 0;
   background: var(--roed);
   transform: skewX(var(--skraa));
-  grid-column: 1 / -1;                     /* går over hele gitteret */
+  grid-column: 1 / -1;
 }
 
-
-/* Billedet */
-.project__media { 
-  --cut: 2.5rem; 
+.project__media {
+  --cut: 2.5rem;
   transition:
-    scale .5s cubic-bezier(.3, 1.4, .5, 1),   /* blød, lidt fjedrende */
-    filter .3s ease; 
+    scale .5s cubic-bezier(.3, 1.4, .5, 1),
+    filter .3s ease;
 }
 .project__media:hover{
   scale: 1.01;
 }
 .project__media img,
-.project__media video { aspect-ratio: 16 / 9; }   /* alle kort samme format */
+.project__media video { aspect-ratio: 16 / 9; }
 
-/* Teksten under billedet */
 .project__body {
   display: flex;
   flex-direction: column;
-  flex: 1;                               /* teksten fylder resten af kortet */
+  flex: 1;
   padding-top: 1.4rem;
 }
 
-.project__nr {                           /* 01, 02, 03 … */
+.project__nr {
   margin: 0 0 .3rem;
   color: var(--roed);
   font: 700 .8rem ui-monospace, monospace;
@@ -775,7 +696,7 @@ body {
   margin: 0 0 .6rem;
   font-size: 1.5rem;
   font-weight: 800;
-  /* rød streg under titlen – starter med 0 bredde og vokser ved hover */
+
   background: linear-gradient(var(--roed), var(--roed)) 0 100% / 0 3px no-repeat;
   transition: background-size .3s;
 }
@@ -785,7 +706,6 @@ body {
   line-height: 1.6;
 }
 
-/* Tags i skrå felter, ligesom menuen */
 .project__tags {
   display: grid;
   grid-template-columns: repeat(3,1fr);
@@ -796,11 +716,9 @@ body {
   list-style: none;
 }
 
-
-
 .project__tags li {
   position: relative;
-  text-align: center;                    /* teksten i midten af hvert felt */
+  text-align: center;
   padding: .2rem .8rem;
   font-size: .75rem;
   font-weight: 600;
@@ -815,13 +733,11 @@ body {
   transform: skewX(var(--skraa));
 }
 
-/* Hover på hele kortet: mindre hjørner, rød skygge, streg under titlen */
 .project__link:hover .project__media {
   --cut: 1rem;
   filter: drop-shadow(10px 10px 0 var(--roed));
 }
 .project__link:hover .project__title { background-size: 100% 3px; }
-
 
 
 /* ==========================================================
@@ -830,15 +746,13 @@ body {
    end tallet i parentesen – og overskriver reglerne ovenfor.
    ========================================================== */
 
-/* Tablet og mindre (under 900px) */
 @media (max-width: 900px) {
-  .mail__text { display: none; }         /* kun konvolut-ikonet */
-  .logo__name { display: none; }         /* kun det røde stempel */
+  .mail__text { display: none; }
+  .logo__name { display: none; }
 }
 
-/* Hero bliver én kolonne (under 860px) */
 @media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr; }  /* billede over tekst */
+  .hero { grid-template-columns: 1fr; }
   .hero__media {
     --cut: 3rem;
     width: 100%;
@@ -847,21 +761,19 @@ body {
   }
 }
 
-/* Mobil (under 560px) */
 @media (max-width: 560px) {
   .site-header {
-    grid-template-columns: 1fr auto;     /* logo | kontakt */
+    grid-template-columns: 1fr auto;
     row-gap: 1rem;
   }
   .nav {
-    grid-column: 1 / -1;                 /* menuen får sin egen linje */
+    grid-column: 1 / -1;
     grid-row: 2;
     justify-self: center;
   }
   .nav__list { gap: .5rem; }
   .nav__link { padding: .5rem 1rem; font-size: .9rem; }
 }
-
 
 
 /* ==========================================================
@@ -896,7 +808,6 @@ body {
   text-align: center;
 }
 
-/* Skrå streg under titlen – samme som på projektsiderne */
 .projekter__titel::after {
   content: "";
   display: block;
@@ -916,7 +827,6 @@ body {
 }
 
 
-
 /* ==========================================================
    #10  PROJEKTSIDERNE (hammerslag.html, moving-art.html …)
    Alle projektsider bruger de SAMME klasser,
@@ -930,7 +840,6 @@ body {
   padding: 2.5rem clamp(1rem, 4vw, 2.5rem) 5rem;
 }
 
-/* "← Alle projekter" */
 .case__tilbage {
   display: inline-block;
   margin-bottom: 2rem;
@@ -939,7 +848,7 @@ body {
   text-decoration: none;
   transition: translate .2s;
 }
-.case__tilbage:hover { translate: -4px 0; }   /* pilen skubber sig mod venstre */
+.case__tilbage:hover { translate: -4px 0; }
 
 
 /* ---------- #10B  Toppen: titel til venstre, fakta til højre ---------- */
@@ -951,18 +860,12 @@ body {
   margin-bottom: 3rem;
 }
 
-/* <div> omkring kicker, titel og lead "forsvinder" som boks,
-   så de tre selv bliver en del af gitteret */
 .case__top > div { display: contents; }
 
-/* Kicker og titel går over HELE bredden,
-   så lange navne som PROCESPORTFOLIO ikke rammer fakta-boksen */
 .case__kicker,
-.case__titel { 
-  grid-column: 1 / -1; 
+.case__titel {
+  grid-column: 1 / -1;
   text-align: center;
-  margin: 1rem 0 3rem;
- 
 }
 
 .case__titel::after {
@@ -975,7 +878,7 @@ body {
   transform: skewX(var(--skraa));
 }
 
-.case__kicker {                          /* "01 · Projekt 3 · 2026" */
+.case__kicker {
   margin: 0 0 .8rem;
   color: var(--roed);
   font-size: .8rem;
@@ -986,7 +889,7 @@ body {
 .case__titel {
   margin: 0 0 3rem;
   font-size: clamp(2.8rem, 7vw, 6rem);
-  overflow-wrap: break-word;             /* et meget langt ord brydes hellere end at stikke ud */
+  overflow-wrap: break-word;
   font-weight: 900;
   line-height: .9;
   letter-spacing: -.03em;
@@ -1000,15 +903,14 @@ body {
   line-height: 1.5;
 }
 
-/* Fakta-boksen: Type, Rolle, Værktøjer, År */
 .case__fakta {
   display: grid;
-  grid-template-columns: auto 1fr;       /* overskrift | tekst */
+  grid-template-columns: auto 1fr;
   gap: .7rem 1.5rem;
   margin: 0;
   padding: 1.5rem;
   border: var(--streg) solid var(--blaek);
-  box-shadow: 6px 6px 0 var(--blaek);    /* hård skygge, som knapperne */
+  box-shadow: 6px 6px 0 var(--blaek);
 }
 .case__fakta dt {
   color: var(--roed);
@@ -1022,7 +924,7 @@ body {
   margin: 0;
   font-weight: 600;
 }
-.case__fakta a { color: var(--roed); }  /* links i fakta-boksen bliver røde i stedet for blå */
+.case__fakta a { color: var(--roed); }
 
 
 /* ---------- #10C  Det store billede / den store video ---------- */
@@ -1046,13 +948,13 @@ body {
 }
 
 .case__vigtigt .case__h2{
-  display: block;                          /* almindelig tekst i stedet for flex */
+  display: block;
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   line-height: 1.3;
 }
 
 .case__vigtigt .case__h2::before{
-  display: none;                           /* fjern den lille røde firkant her */
+  display: none;
 }
 
 .case__vigtigt .case__h2 span{
@@ -1074,7 +976,7 @@ body {
 }
 
 .case__vigtigt{
-  grid-column: 1 / -1;                     /* går over HELE bredden */
+  grid-column: 1 / -1;
   max-width: 60ch;
   margin: 1.5rem auto 0;
   text-align: center;
@@ -1086,7 +988,6 @@ body {
   line-height: 1.7;
 }
 
-/* Fælles overskrift med lille skråt rødt felt – samme som "Erfaring" */
 .case__h2 {
   display: flex;
   align-items: center;
@@ -1113,7 +1014,6 @@ body {
 }
 .galleri__punkt { margin: 0; }
 
-/* HOVER: hjørnerne bliver mindre, billedet vipper og zoomer lidt */
 .galleri__punkt .shape { transition: filter .3s, rotate .45s cubic-bezier(.3, 1.4, .5, 1); }
 .galleri__punkt img    { transition: clip-path .45s cubic-bezier(.3, 1.4, .5, 1), scale .5s; }
 
@@ -1164,7 +1064,7 @@ body {
   transition: translate .3s;
 }
 .case__naeste:hover strong { color: var(--roed); }
-.case__naeste:hover .case__pil { translate: 12px 0; }   /* pilen skubber sig frem */
+.case__naeste:hover .case__pil { translate: 12px 0; }
 
 
 /* ---------- #10H  Meo Studio-siden ----------
@@ -1177,8 +1077,8 @@ body {
 /* ---------- #10I  Videoer på højkant (kundevideoerne) ----------
    Reels er filmet 9:16, så de skal ikke klippes til bredformat */
 .case__hero--hoej {
-  max-width: 420px;                      /* ikke bredere end en telefon */
-  margin-inline: auto;                   /* i midten */
+  max-width: 420px;
+  margin-inline: auto;
 }
 .case__hero--hoej video { aspect-ratio: 9 / 16; }
 
@@ -1187,17 +1087,15 @@ body {
 }
 .galleri--hoej img { aspect-ratio: 9 / 16; }
 
-/* TikTok-videoer (iframe) på højkant – samme format som videoerne */
 .case__hero--hoej iframe,
 .galleri--hoej iframe {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 9 / 16;
-  border: 0;                             /* fjerner browserens standard-ramme */
+  border: 0;
 }
 
-/* Galleri-felter, der er links (Meo Studio → kundevideoer) */
 .galleri__link {
   display: block;
   color: inherit;
@@ -1206,7 +1104,6 @@ body {
 .galleri__link:hover figcaption { color: var(--roed); }
 .galleri__link:focus-visible { outline: 2px solid var(--roed); outline-offset: 6px; }
 
-/* Den store video på Meo Studio er også et link */
 .case__hero-link { display: block; }
 .case__hero-link:focus-visible { outline: 2px solid var(--roed); outline-offset: 6px; }
 
@@ -1214,7 +1111,7 @@ body {
 /* ---------- #10G  Mobil ---------- */
 @media (max-width: 760px) {
   .case__titel {font-size: 9vw; }
-  .case__top { grid-template-columns: minmax(0, 1fr); }   /* fakta under titlen */
+  .case__top { grid-template-columns: minmax(0, 1fr); }
   .case__fakta { margin-top: 1.5rem; }
   .case__hero { --cut: 2rem; }
 }
@@ -1225,7 +1122,7 @@ body {
 /* ---------- #11A  Billede | tekst ---------- */
 .om {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);   /* billede lidt smallere end teksten */
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   gap: clamp(2rem, 5vw, 5rem);
   align-items: start;
   max-width: 1200px;
@@ -1233,38 +1130,25 @@ body {
   padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 2.5rem);
 }
 
-/* Billedet: skrå hjørner og rød skygge (fra #4) */
 .om__billede {
   --cut: 3rem;
   --shadow: var(--roed);
   filter: drop-shadow(10px 10px 0 var(--shadow));
 }
-.om__billede img { aspect-ratio: 4 / 5; }   /* stående format */
+.om__billede img { aspect-ratio: 4 / 5; }
 
-.om__titel {
-  margin: 0 0 1.5rem;
-  font-size: clamp(3rem, 7vw, 5.5rem);
-  font-weight: 900;
-  line-height: .9;
-  letter-spacing: -.03em;
-  text-transform: uppercase;
-}
-
-/* Første afsnit står større og federe */
 .om__lead {
   font-size: clamp(1.15rem, 1.8vw, 1.45rem);
   font-weight: 700;
   line-height: 1.35;
 }
 
-/* Alle almindelige afsnit i teksten */
 .om__tekst p:not(.hero__kicker):not(.om__lead) {
-  max-width: 58ch;                       /* ca. 58 tegn pr. linje – nemt at læse */
+  max-width: 58ch;
   color: var(--graa);
   line-height: 1.7;
 }
 
-/* Fakta på række med en streg over – som på forsiden */
 .om__fakta {
   display: flex;
   flex-wrap: wrap;
@@ -1277,7 +1161,7 @@ body {
   font-size: .85rem;
 }
 .om__fakta b {
-  display: block;                        /* tallet/ordet på sin egen linje */
+  display: block;
   color: var(--blaek);
   font-size: 1.3rem;
   font-weight: 900;
@@ -1287,7 +1171,7 @@ body {
 /* ---------- #11B  Meo Studio-boksen ---------- */
 .om-meo {
   display: flex;
-  justify-content: space-between;        /* tekst til venstre, knap til højre */
+  justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 1.5rem;
@@ -1295,7 +1179,7 @@ body {
   margin: 0 auto 5rem;
   padding: 2rem clamp(1.5rem, 3vw, 2.5rem);
   border: var(--streg) solid var(--blaek);
-  box-shadow: 6px 6px 0 var(--blaek);    /* hård skygge, som fakta-boksen */
+  box-shadow: 6px 6px 0 var(--blaek);
 }
 .om-meo p {
   max-width: 55ch;
@@ -1307,7 +1191,7 @@ body {
 
 /* ---------- #11C  Mobil ---------- */
 @media (max-width: 860px) {
-  .om { grid-template-columns: 1fr; }    /* billede over tekst */
+  .om { grid-template-columns: 1fr; }
   .om__billede { max-width: 220px; }
   .om-meo { margin: 0 1rem 4rem; }
 }
@@ -1323,7 +1207,6 @@ body {
   color: var(--papir);
 }
 
-/* Tre kolonner: navn | kontakt | menu */
 .footer__inner {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
@@ -1333,7 +1216,6 @@ body {
   padding: 3.5rem clamp(1rem, 4vw, 2.5rem) 2.5rem;
 }
 
-/* Navn med det røde S-stempel (genbruger .logo__stamp fra #3B) */
 .footer__brand {
   display: flex;
   align-items: center;
@@ -1351,7 +1233,6 @@ body {
   font-size: .9rem;
 }
 
-/* Små røde overskrifter: KONTAKT · MENU */
 .footer__titel {
   margin: 0 0 .9rem;
   color: var(--roed);
@@ -1379,17 +1260,15 @@ body {
   text-decoration: underline;
 }
 
-/* Linjen helt i bunden med © */
 .footer__bund {
   max-width: 1200px;
   margin: 0 auto;
   padding: 1.2rem clamp(1rem, 4vw, 2.5rem);
-  border-top: 1px solid rgb(246 243 238 / .2);   /* svag lys streg (papir-farven, 20 %) */
+  border-top: 1px solid rgb(246 243 238 / .2);
   color: var(--beige);
   font-size: .8rem;
 }
 
-/* Mobil: kolonnerne under hinanden */
 @media (max-width: 760px) {
   .footer__inner { grid-template-columns: 1fr; }
 }
@@ -1401,7 +1280,7 @@ body {
    ========================================================== */
 .kontakt {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);   /* tekst | kontaktkort */
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: clamp(2rem, 6vw, 5rem);
   align-items: center;
   max-width: 1200px;
@@ -1409,7 +1288,6 @@ body {
   padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 2.5rem);
 }
 
-/* Den store overskrift – "noget" står i et skråt sort felt, som "OUT" på forsiden */
 .kontakt__titel {
   margin: 0 0 1.5rem;
   font-size: clamp(2.6rem, 6vw, 4.8rem);
@@ -1443,15 +1321,12 @@ body {
   line-height: 1.6;
 }
 
-/* Emnerne under knapperne – lidt luft til venstre fjernes */
 .kontakt__emner { padding: 0; }
 
-/* Kontaktkortet: lidt større tekst end på projektsiderne */
 .kontakt__kort { font-size: 1.05rem; }
 .kontakt__kort a { color: var(--blaek); }
 .kontakt__kort a:hover { color: var(--roed); }
 
-/* Mobil: kortet under teksten */
 @media (max-width: 760px) {
   .kontakt { grid-template-columns: minmax(0, 1fr); }
 }
@@ -1466,7 +1341,6 @@ body {
   padding: 0 clamp(1rem, 4vw, 2.5rem);
 }
 
-/* Gitteret: så mange felter pr. række, der er plads til */
 .palette__liste {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
@@ -1476,7 +1350,6 @@ body {
   list-style: none;
 }
 
-/* Ét værktøj: ikon + navn i en boks med tusch-streg */
 .palette__punkt {
   display: flex;
   align-items: center;
@@ -1488,27 +1361,166 @@ body {
   transition: translate .2s, box-shadow .2s;
 }
 
-/* Ikon-feltet: lille firkant med forkortelsen – som logo-stemplet */
 .palette__ikon {
   display: grid;
   place-items: center;
-  flex-shrink: 0;                        /* bliver aldrig klemt */
+  flex-shrink: 0;
   width: 2.6rem;
   height: 2.6rem;
   background: var(--blaek);
   color: var(--papir);
   font-size: .9rem;
   font-weight: 900;
-  rotate: -4deg;                         /* lidt skævt, som stemplet i logoet */
+  rotate: -4deg;
   transition: rotate .3s;
 }
 
-/* Kodesprog: røde ikoner */
 .palette__liste--kode .palette__ikon { background: var(--roed); }
 
-/* Hover: boksen løfter sig med hård rød skygge, ikonet retter sig ud */
 .palette__punkt:hover {
   translate: -2px -2px;
   box-shadow: 4px 4px 0 var(--roed);
 }
 .palette__punkt:hover .palette__ikon { rotate: 0deg; }
+
+
+
+/* ==========================================================
+   #15  STUDIEGRUPPE (forsiden + studiegruppe.html)
+   ========================================================== */
+
+/* ---------- #15A  Forsiden: kort intro ---------- */
+.sg-teaser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem clamp(1rem, 4vw, 2.5rem);
+  border-top: var(--streg) solid var(--blaek);
+}
+
+.sg-teaser__titel {
+  margin: 0 0 1.2rem;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+}
+.sg-teaser__titel span {
+  position: relative;
+  display: inline-block;
+  padding: 0 .14em;
+  color: var(--papir);
+  isolation: isolate;
+}
+.sg-teaser__titel span::before {
+  content: "";
+  position: absolute;
+  inset: .04em 0 0;
+  z-index: -1;
+  background: var(--blaek);
+  transform: skewX(var(--skraa));
+  box-shadow: .07em .07em 0 var(--roed);
+}
+
+.sg-teaser__lead {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--graa);
+  line-height: 1.6;
+}
+
+.sg-teaser__navne {
+  padding: 1.4rem 0 2rem;
+}
+
+.sg-teaser__billede-link { display: block; }
+.sg-teaser__billede {
+  --cut: 3rem;
+  --shadow: var(--roed);
+  filter: drop-shadow(10px 10px 0 var(--shadow));
+}
+.sg-teaser__billede:hover {
+  --cut: 1.5rem;
+  filter: drop-shadow(14px 14px 0 var(--shadow));
+}
+
+
+/* ---------- #15B  Studiegruppe-siden ---------- */
+.sg-inspiration {
+  --shadow: var(--roed);
+  max-width: 900px;
+  margin: 0 auto;
+  filter: drop-shadow(10px 10px 0 var(--shadow));
+}
+.sg-inspiration img { aspect-ratio: 1320 / 939; }
+
+.sg-inspiration__tekst {
+  margin: 1.2rem 0 4rem;
+  color: var(--graa);
+  font-size: .9rem;
+  text-align: center;
+}
+
+.feedback { margin-bottom: 4rem; }
+
+.feedback__liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feedback__kort {
+  padding: 1.5rem;
+  border: var(--streg) solid var(--blaek);
+  background: var(--papir);
+  box-shadow: 6px 6px 0 var(--blaek);
+  transition: translate .2s, box-shadow .2s;
+}
+.feedback__kort:hover {
+  translate: -2px -2px;
+  box-shadow: 8px 8px 0 var(--roed);
+}
+
+.feedback__nr {
+  margin: 0 0 .3rem;
+  color: var(--roed);
+  font: 700 .8rem ui-monospace, monospace;
+}
+.feedback__titel {
+  margin: 0 0 .8rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.feedback__citat {
+  margin: 0 0 1rem;
+  padding-left: .8rem;
+  border-left: 3px solid var(--roed);
+  font-style: italic;
+  line-height: 1.5;
+}
+.feedback__label {
+  margin: 0 0 .3rem;
+  color: var(--roed);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.feedback__tekst {
+  margin: 0;
+  color: var(--graa);
+  line-height: 1.6;
+}
+
+
+/* ---------- #15C  Mobil ---------- */
+@media (max-width: 860px) {
+  .sg-teaser { grid-template-columns: minmax(0, 1fr); }
+}
