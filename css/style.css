@@ -9,7 +9,7 @@
         #3C  Menu (skrå felter)
         #3D  Kontakt-knap (konvolut)
    #4   Billedformer (skrå hjørner)
-   #5   Forside – hero
+   #5   Forside – hero (+ idé-bobler)
         #5A  Layout (billede | tekstboks)
         #5B  Billedet
         #5C  Tekstboksen
@@ -321,7 +321,6 @@ body {
 .hero__media {
   --cut: 4.5rem;
   --shadow: var(--roed);
-  align-self: start;
   filter: drop-shadow(10px 10px 0 var(--shadow));
   transition:
     scale .5s cubic-bezier(.3, 1.4, .5, 1),
@@ -329,13 +328,90 @@ body {
 }
 
 .hero__media img {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 2 / 3;
   transition: transform 0.3s ease-in-out;
 }
 .hero__media:hover {
   --cut: 3rem;
   filter: drop-shadow(14px 14px 0 var(--shadow));
   scale: 1.01;
+}
+
+
+/* ---------- #5B2  Idé-bobler rundt om portrættet ---------- */
+.hero__visual {
+  position: relative;
+  align-self: start;
+}
+
+.ideer {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ide {
+  --x: 0%;
+  --y: 0%;
+  --tid: 5s;
+  --start: 0s;
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 16%;
+  animation: svaev var(--tid) ease-in-out var(--start) infinite;
+}
+
+.ide--1 { --x:  4%; --y:  2%; --tid: 5.5s; }
+.ide--2 { --x: 28%; --y: -2%; --tid: 6s;   --start: -1s; }
+.ide--3 { --x: 54%; --y:  1%; --tid: 5s;   --start: -2s; }
+.ide--4 { --x: 78%; --y:  8%; --tid: 6.5s; --start: -3s; }
+.ide--5 { --x: 44%; --y: 16%; --tid: 5.5s; --start: -1.5s; }
+.ide--6 { --x: 68%; --y: 24%; --tid: 6s;   --start: -2.5s; }
+.ide--7 { --x: 84%; --y: 37%; --tid: 5s;   --start: -.5s; }
+
+.ide a {
+  display: block;
+  color: var(--blaek);
+  text-decoration: none;
+  transition: scale .35s cubic-bezier(.3, 1.4, .5, 1);
+}
+
+.ide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 3px solid var(--papir);
+  border-radius: 50%;
+  box-shadow: 5px 5px 0 var(--roed);
+  transition: box-shadow .3s;
+}
+
+.ide span {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% .35rem;
+  padding: .15rem .5rem;
+  background: var(--papir);
+  border: var(--streg) solid var(--blaek);
+  font-size: .7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ide:hover { z-index: 2; }
+.ide a:hover,
+.ide a:focus-visible { scale: 1.15; }
+.ide a:hover img,
+.ide a:focus-visible img { box-shadow: 8px 8px 0 var(--roed); }
+.ide a:focus-visible { outline: none; }
+
+@keyframes svaev {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -10px; }
 }
 
 
@@ -753,11 +829,31 @@ body {
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
-  .hero__media {
-    --cut: 3rem;
+  .hero__visual {
     width: 100%;
     max-width: 420px;
     justify-self: center;
+  }
+  .hero__media { --cut: 3rem; }
+
+  .ideer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .ide {
+    position: static;
+    width: auto;
+  }
+  .ide a { text-align: center; }
+  .ide img { width: 72px; margin: 0 auto; }
+  .ide span {
+    position: static;
+    display: inline-block;
+    translate: none;
+    margin-top: .5rem;
   }
 }
 
@@ -784,6 +880,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
   .hero__down,
+  .ide,
   .erfaring__kunder li { animation: none; }
 }
 
