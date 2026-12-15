@@ -31,7 +31,6 @@
    #13  Kontakt-siden (kontakt.html)
    #14  Palette – programmer og kodesprog (om-mig.html)
    #15  Studiegruppe (forsiden + studiegruppe.html)
-   #16  Video-knapper (lyd og fuld skærm)
 
    ========================================================== */
 
@@ -1623,43 +1622,4 @@ body {
 /* ---------- #15C  Mobil ---------- */
 @media (max-width: 860px) {
   .sg-teaser { grid-template-columns: minmax(0, 1fr); }
-}
-
-
-/* ==========================================================
-   #16  VIDEO-KNAPPER (lyd og fuld skærm på projektsiderne)
-   ----------------------------------------------------------
-   Knapperne ligger nede i venstre hjørne oven på videoen.
-   JavaScript'en ligger i js/video.js
-   ========================================================== */
-.case__hero { position: relative; }
-
-.video-knapper {
-  position: absolute;
-  left: 1rem;
-  bottom: 1rem;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-}
-
-.video-knap {
-  padding: .5rem 1rem;
-  border: 1.5px solid var(--blaek);
-  background: var(--papir);
-  color: var(--blaek);
-  font: inherit;
-  font-size: .85rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background .2s, color .2s;
-}
-
-.video-knap:hover,
-.video-knap:focus-visible,
-.video-knap[aria-pressed="true"] {
-  background: var(--roed);
-  border-color: var(--roed);
-  color: var(--papir);
 }
