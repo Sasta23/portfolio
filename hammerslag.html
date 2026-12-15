@@ -96,6 +96,11 @@
              poster="Billeder/01_hammerslag/hammerslag-film-poster.webp"
              width="540" height="960"
              autoplay muted loop playsinline></video>
+      <!-- Knapper: vælg selv lyd og fuld skærm (js/video.js) -->
+      <div class="video-knapper">
+        <button type="button" class="video-knap" data-handling="lyd" aria-pressed="false">Slå lyd til</button>
+        <button type="button" class="video-knap" data-handling="fuldskaerm">Fuld skærm</button>
+      </div>
     </figure>
 
 
@@ -239,5 +244,6 @@
     <p class="footer__bund">© 2026 Sander Stage-Steffensen</p>
   </footer>
 
+  <script src="js/video.js"></script>
 </body>
 </html>
